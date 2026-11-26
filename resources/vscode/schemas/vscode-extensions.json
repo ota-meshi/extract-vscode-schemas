@@ -723,6 +723,18 @@
                 "type": "string",
                 "description": "Label of the resource in the chat's Artifacts pill."
               },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "aboveInput",
+                  "pinned"
+                ],
+                "enumDescriptions": [
+                  "Pins the resource and shows it above the chat input.",
+                  "Pins the resource into a pill of its own."
+                ],
+                "description": "How each chat shows the resource once it exists. Applied once per chat; users can change it afterwards. Without it, the resource is only listed in the Artifacts pill."
+              },
               "resource": {
                 "type": "string",
                 "description": "URI of the resource for a chat, such as `chat-todos:/${agentSessionId}.todo.json`. `${chatSessionId}` is the agent host's identifier of the chat, `${agentSessionId}` the agent host's identifier of the session, which agents get from the `get_current_session` tool. The chat lists the resource while it exists."
@@ -2553,6 +2565,7 @@
                       "terminal-command-history-output",
                       "terminal-command-history-fuzzy-search",
                       "terminal-command-history-open-file",
+                      "chat-mcp-app-editor-icon",
                       "chat-scroll-to-bottom",
                       "find-filter",
                       "chat-debug-editor-label-icon",
@@ -2688,7 +2701,8 @@
                       "workspace-trust-editor-label-icon",
                       "runtime-extensions-editor-label-icon",
                       "issue-reporter",
-                      "survey"
+                      "survey",
+                      "open-in-agents-window"
                     ],
                     "enumDescriptions": [
                       "",
@@ -3718,6 +3732,7 @@
                       "Icon for viewing output of a terminal command.",
                       "Icon for toggling fuzzy search of command history.",
                       "Icon for opening a shell history file.",
+                      "Icon of the MCP App editor.",
                       "Icon for scrolling to the latest chat content.",
                       "Icon for Find Filter in find widget.",
                       "Icon of the chat debug editor label.",
@@ -3853,7 +3868,8 @@
                       "Icon of the workspace trust editor label.",
                       "Icon of the runtime extensions editor label.",
                       "Icon for the issue reporter editor.",
-                      "Icon for the survey editor."
+                      "Icon for the survey editor.",
+                      "Icon for the Open in Agents Window button in the title bar."
                     ]
                   },
                   {
@@ -6784,6 +6800,7 @@
           "quickDiffProvider",
           "quickPickItemTooltip",
           "quickPickSortByLabel",
+          "remoteAgentHost",
           "remoteCodingAgents",
           "resolvers",
           "scmActionButton",
@@ -6831,6 +6848,7 @@
           "tunnelFactory",
           "tunnels",
           "valueSelectionInQuickPick",
+          "workspaceFolderLocations",
           "workspaceTrust"
         ],
         "markdownEnumDescriptions": [
@@ -6972,6 +6990,7 @@
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.quickDiffProvider.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.quickPickItemTooltip.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.quickPickSortByLabel.d.ts",
+          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.remoteAgentHost.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.remoteCodingAgents.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.resolvers.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.scmActionButton.d.ts",
@@ -7019,6 +7038,7 @@
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.tunnelFactory.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.tunnels.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.valueSelectionInQuickPick.d.ts",
+          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workspaceFolderLocations.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workspaceTrust.d.ts"
         ]
       }

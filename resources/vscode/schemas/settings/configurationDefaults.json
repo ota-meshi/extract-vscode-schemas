@@ -912,6 +912,46 @@
       "scope": 5,
       "restricted": false
     },
+    "accessibility.signals.dictationDisconnected": {
+      "type": "object",
+      "tags": [
+        "accessibility"
+      ],
+      "additionalProperties": false,
+      "default": {
+        "sound": "on"
+      },
+      "description": "Plays a sound / audio cue when dictation has been disconnected.",
+      "properties": {
+        "sound": {
+          "description": "Plays a sound when dictation has been disconnected.",
+          "type": "string",
+          "enum": [
+            "auto",
+            "off",
+            "on"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Enable sound when a screen reader is attached.",
+            "Disable sound.",
+            "Enable sound."
+          ],
+          "tags": [
+            "accessibility"
+          ]
+        }
+      },
+      "section": {
+        "id": "accessibility",
+        "title": "Accessibility"
+      },
+      "defaultDefaultValue": {
+        "sound": "on"
+      },
+      "scope": 5,
+      "restricted": false
+    },
     "accessibility.signals.diffLineDeleted": {
       "type": "object",
       "tags": [
@@ -2870,6 +2910,21 @@
       "scope": 5,
       "restricted": false
     },
+    "accessibility.verbosity.sandboxProfiles": {
+      "description": "Provide information about accessing help in the sandbox profiles editor.",
+      "type": "boolean",
+      "default": true,
+      "tags": [
+        "accessibility"
+      ],
+      "section": {
+        "id": "accessibility",
+        "title": "Accessibility"
+      },
+      "defaultDefaultValue": true,
+      "scope": 5,
+      "restricted": false
+    },
     "accessibility.verbosity.screenshotTool": {
       "description": "Provide information about how to access the screenshot tool accessibility help when the screenshot tool opens.",
       "type": "boolean",
@@ -4697,21 +4752,6 @@
       "scope": 4,
       "restricted": false
     },
-    "chat.agentSessions.openInEditor": {
-      "type": "boolean",
-      "default": false,
-      "markdownDescription": "Controls whether opening an agent session, from the sessions list or a session link, shows it in an editor instead of the Chat view. Like opening a file, an editor that already shows the session is revealed, and a session shown in the Chat view moves into an editor.",
-      "tags": [
-        "experimental"
-      ],
-      "section": {
-        "id": "chatSidebar",
-        "title": "Chat"
-      },
-      "defaultDefaultValue": false,
-      "scope": 4,
-      "restricted": false
-    },
     "chat.agentSessions.showExternal": {
       "type": "string",
       "enum": [
@@ -4880,7 +4920,7 @@
       "experiment": {
         "mode": "auto"
       },
-      "markdownDescription": "Controls whether chat can attach a screenshot of the window of another app, such as the browser or simulator that runs the app that you are building. **Attach Screenshot of App Window** captures the window that you are using or just left, and you can mark up the screenshot before you send it. Its keybinding also works while the other app is in front.",
+      "markdownDescription": "Controls whether chat can attach a screenshot of the window of another app, such as the browser or simulator that runs the app that you are building. **Attach Screenshot of App Window** captures the window that you are using or just left, and you can mark up the screenshot before you send it. After you use it, a chat tip offers to enable its keybinding in all apps.",
       "section": {
         "id": "chatSidebar",
         "title": "Chat"
@@ -5042,7 +5082,7 @@
     },
     "chat.btwTip.enabled": {
       "type": "boolean",
-      "default": false,
+      "default": true,
       "tags": [
         "experimental",
         "onExP"
@@ -5055,7 +5095,7 @@
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": false,
+      "defaultDefaultValue": true,
       "scope": 4,
       "restricted": false
     },
@@ -5686,6 +5726,25 @@
       "scope": 4,
       "restricted": false
     },
+    "chat.editorWindow.enableWorktree": {
+      "type": "boolean",
+      "default": false,
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "markdownDescription": "Controls whether a window with a single local folder moves that folder to the worktree that the chat you open works in, such as a worktree its agent created, and back to the folder's own location for a local chat.",
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
+      "scope": 4,
+      "restricted": false
+    },
     "chat.editRequests": {
       "markdownDescription": "Enables editing of requests in the chat. This allows you to change the request content and resubmit it to the model.",
       "type": "string",
@@ -6128,15 +6187,33 @@
       },
       "scope": 4
     },
-    "chat.htmlPreview.enabled": {
+    "chat.hooks.showWarnings": {
       "type": "boolean",
-      "description": "Render explicit html-preview code blocks as inline HTML previews in the Agents window. When disabled, these blocks are shown as source code.",
+      "title": "Show Hook Warnings",
+      "markdownDescription": "Controls whether the chat shows a warning when a hook fails to start, exits with an error, or reports a warning. This setting is only used by the Copilot harness.",
       "default": false,
+      "tags": [
+        "preview",
+        "hooks",
+        "agent"
+      ],
       "section": {
         "id": "chatSidebar",
         "title": "Chat"
       },
       "defaultDefaultValue": false,
+      "scope": 4,
+      "restricted": false
+    },
+    "chat.htmlPreview.enabled": {
+      "type": "boolean",
+      "description": "Render explicit html-preview code blocks as inline HTML previews in the Agents window. When disabled, these blocks are shown as source code.",
+      "default": true,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": true,
       "scope": 4,
       "restricted": false
     },
@@ -6218,7 +6295,7 @@
     "chat.inlineAttachments.enabled": {
       "type": "boolean",
       "markdownDescription": "Controls whether context attached to the chat input, such as files, folders, images, symbols, tools, and pull requests, is shown as pills inline with the prompt text at the position where it was added, instead of above the input. Each inline attachment behaves like a single character: move the cursor across it, select it, or delete it like text. Sent requests show the same pills inline, and still show attached images as thumbnails above their text. The prompt sent to the model mentions each pill by its attachment's name and location, and attaches each attachment once, however often it is mentioned.",
-      "default": false,
+      "default": true,
       "tags": [
         "experimental"
       ],
@@ -6226,7 +6303,7 @@
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": false,
+      "defaultDefaultValue": true,
       "scope": 4,
       "restricted": false
     },
@@ -6607,7 +6684,7 @@
     "chat.nativeComponents.enabled": {
       "type": "boolean",
       "description": "Render explicit vscode-ui code blocks as native visuals, such as metrics, tables, and bar charts, in Agents window responses. When disabled, these blocks are shown as source code.",
-      "default": false,
+      "default": true,
       "tags": [
         "experimental"
       ],
@@ -6615,7 +6692,7 @@
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": false,
+      "defaultDefaultValue": true,
       "scope": 4,
       "restricted": false
     },
@@ -6739,7 +6816,7 @@
         "Keep the same persistent progress text and tool rendering as Draw (Monochrome), but hide the VS Code icon.",
         "Keep the original thinking, tool, and working progress rendering without a persistent indicator or VS Code logo."
       ],
-      "markdownDescription": "Keep a working progress indicator at the bottom until the response finishes, with a colored or monochrome Draw animation, or without an icon. The indicator reports running subagents and background commands from the current or earlier requests, even while the main response progresses. The default is Draw in all versions of VS Code. Experiments can override the default; an explicit setting takes precedence. Tool calls follow `#chat.persistentProgressVerbosity#`. Except in Conversation mode, reasoning is separated into collapsible previews that break the tool chain. Standalone tools retain their icons. Completed responses still follow `#chat.agent.collapseCompletedResponses#`. This replaces inner working progress; terminal activity animations and rich subagent pills are unchanged. Changes apply immediately; reduced motion keeps the indicator visible without animation.",
+      "markdownDescription": "Keep a working progress indicator at the bottom until the response finishes, with a colored or monochrome Draw animation, or without an icon. The indicator reports running subagents and background commands from the current or earlier requests, even while the main response progresses. The default is Draw in all versions of VS Code. Experiments can override the default; an explicit setting takes precedence. Tool calls follow `#chat.persistentProgressVerbosity#`. Except in Conversation mode, reasoning is separated into collapsible previews that break the tool chain, and that stay expanded in Verbose mode. Standalone tools retain their icons. Completed responses still follow `#chat.agent.collapseCompletedResponses#`. This replaces inner working progress; terminal activity animations and rich subagent pills are unchanged. Changes apply immediately; reduced motion keeps the indicator visible without animation.",
       "tags": [
         "experimental",
         "onExP"
@@ -6772,7 +6849,7 @@
       "enumDescriptions": [
         "Preview tool calls while they run, then collapse each group to a single expandable summary row when the response moves on.",
         "Collapse reasoning and tool calls together into a single section that names the current tool call or reasoning heading while it runs. Once it finishes, it shows what its tool calls did, followed by the time it took when known, or how long it thought when it has no tool calls.",
-        "Keep tool calls in expanded, headerless chains without an internal scrolling limit."
+        "Keep reasoning expanded and tool calls in expanded, headerless chains without an internal scrolling limit."
       ],
       "markdownDescription": "Control tool call details when `#chat.persistentProgress#` is enabled. Compact is the default and collapses tool groups in place when thinking or response text resumes, or the response finishes. When Agent Host activity data is available, headers summarize up to three activity groups, prioritizing edits and commands, without language model requests. Remaining activity is counted as other steps. Failed, skipped, denied, and unfinished tool invocations remain explicit, including in the other-steps count. Completed shell invocations count as commands without tracking later background process status. Groups with no recognized activity or outcome use a step count. Expand a summary to inspect all its tool calls. Conversation collapses reasoning and tool calls between response text into one section that starts collapsed, names the current tool call, or the heading of the current reasoning summary (Thinking, followed by the first line of the reasoning on a single row, when the reasoning has no heading), while it runs. Once it finishes, its header shows what its tool calls did, such as how many commands ran and which files were read or edited, followed by the time its reasoning and tool calls took when all of it was recorded. A section without tool calls shows how long it thought instead. A finished section never uses a reasoning heading or a generated summary as its header. Inside a section with tool calls, each reasoning run is a collapsible row naming how long it thought. Has no effect when persistent progress is Off. Changes apply immediately.",
       "tags": [
@@ -6944,6 +7021,66 @@
         "title": "Chat"
       },
       "defaultDefaultValue": "steer",
+      "scope": 4,
+      "restricted": false
+    },
+    "chat.responseStats": {
+      "type": "string",
+      "default": "off",
+      "enum": [
+        "off",
+        "progress",
+        "progressWithMessage",
+        "title"
+      ],
+      "enumItemLabels": [
+        "Off",
+        "Title",
+        "Progress",
+        "Progress with Message"
+      ],
+      "enumDescriptions": [
+        "Do not show them.",
+        "Show them in the working progress indicator at the bottom of the response, in place of its rotating phrase. A label that names a state, such as a pending confirmation or running subagents, follows them.",
+        "Show them in the working progress indicator at the bottom of the response, after its message. The message is the rotating phrase, which then changes every 20 seconds instead of with each new step, or a label that names a state, such as a pending confirmation or running subagents.",
+        "Show them right after the chat's title: in the title of the Chat view, and in a chat's header in the Agents window."
+      ],
+      "markdownDescription": "Control whether and where chat shows how long the agent has been working and its output tokens while a response is in progress. The tokens show as a speed or as a count, following `#chat.responseStatsTokens#`. Unless Off, the footer of a finished response also shows its working time. The time excludes waiting for your confirmation. Progress and Progress with Message show nothing while `#chat.persistentProgress#` is Off. While they show in the working progress indicator, its text does not shimmer.",
+      "tags": [
+        "experimental"
+      ],
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": "off",
+      "scope": 4,
+      "restricted": false
+    },
+    "chat.responseStatsTokens": {
+      "type": "string",
+      "default": "speed",
+      "enum": [
+        "count",
+        "speed"
+      ],
+      "enumItemLabels": [
+        "Speed",
+        "Count"
+      ],
+      "enumDescriptions": [
+        "Show the output tokens of the response so far, which grow as each model call finishes. They include the output of subagents when the agent reports it. From 1,000 tokens the count is abbreviated, such as 1.1k or 1.234m.",
+        "Show the output speed in tokens per second (tk/s): the output tokens of the latest model call divided by its duration. It appears only when the agent reports model call timing."
+      ],
+      "markdownDescription": "Control how the stats that `#chat.responseStats#` shows while a response is in progress report its output tokens.",
+      "tags": [
+        "experimental"
+      ],
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": "speed",
       "scope": 4,
       "restricted": false
     },
@@ -8256,6 +8393,34 @@
       "scope": 4,
       "restricted": false
     },
+    "chat.viewSessions.openChatIn": {
+      "type": "string",
+      "enum": [
+        "chatArea",
+        "chatPanel",
+        "editorArea"
+      ],
+      "enumDescriptions": [
+        "Open the chat of a session in the chat area beside the Chat view, which then shows only its sessions. Applies while `#chat.viewSessions.orientation#` is `sideBySide`.",
+        "Open the chat of a session in the Chat view.",
+        "Open the chat of a session as an editor in the editor area, also from a session link. A chat that is already open is revealed instead of opened again."
+      ],
+      "default": "chatPanel",
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "startup"
+      },
+      "markdownDescription": "Controls where the chat of a session opens when it is selected in the sessions of the Chat view.",
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": "chatPanel",
+      "scope": 4,
+      "restricted": false
+    },
     "chat.viewSessions.orientation": {
       "type": "string",
       "enum": [
@@ -8276,6 +8441,25 @@
       "scope": 4,
       "restricted": false
     },
+    "chat.viewSessions.sessionsList.enabled": {
+      "type": "boolean",
+      "default": false,
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "startup"
+      },
+      "markdownDescription": "Controls whether the Chat view of editor windows shows the sessions of the Agents window, with their chats, in place of its own chats. Local chats are not available while it is on.",
+      "section": {
+        "id": "chat",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
+      "scope": 4,
+      "restricted": false
+    },
     "chat.welcomePage.agentsWindowGraphic": {
       "type": "string",
       "enum": [
@@ -8291,7 +8475,7 @@
         "Show the editor window and the Agents window side by side."
       ],
       "description": "Controls which graphic explains the Agents window above the Agents window button on the Welcome page.",
-      "default": "none",
+      "default": "windowComparison",
       "tags": [
         "experimental",
         "onExP"
@@ -8303,7 +8487,7 @@
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": "none",
+      "defaultDefaultValue": "windowComparison",
       "scope": 4,
       "restricted": false
     },
@@ -8384,7 +8568,7 @@
           "name"
         ]
       },
-      "markdownDescription": "WebSocket remote agent hosts that editor windows connect to while this workspace is open. Their agents become available in Chat, and their sessions are listed there. Editor windows don't connect to the hosts in `#chat.remoteAgentHosts#`; those belong to the Agents window. Only applies in trusted workspaces; connected hosts receive your GitHub credentials, so only list hosts you trust.",
+      "markdownDescription": "WebSocket remote agent hosts that editor windows connect to while this workspace is open. Their agents become available in Chat, and their sessions are listed there. Editor windows also connect to the hosts that extensions register, but not to the hosts in `#chat.remoteAgentHosts#`; those belong to the Agents window. Only applies in trusted workspaces; connected hosts receive your GitHub credentials, so only list hosts you trust.",
       "default": [],
       "scope": 4,
       "restricted": true,
@@ -8497,8 +8681,12 @@
       ],
       "default": "inline",
       "tags": [
-        "experimental"
+        "experimental",
+        "onExP"
       ],
+      "experiment": {
+        "mode": "auto"
+      },
       "description": "Controls how comment threads are shown in the editor.",
       "section": {
         "id": "comments",
@@ -22407,6 +22595,42 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
+    "markdown.editor.initialMode": {
+      "type": "string",
+      "enum": [
+        "edit",
+        "read"
+      ],
+      "enumDescriptions": [
+        "Open files in edit mode.",
+        "Open files in read mode."
+      ],
+      "default": "read",
+      "markdownDescription": "Controls whether the Markdown Editor opens files in read or edit mode until you switch modes yourself. After that, the editor remembers your last mode. Empty and untitled files always open in edit mode.",
+      "scope": 4,
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "startup"
+      },
+      "section": {
+        "id": "vscode.markdown-language-features",
+        "title": "Language Features",
+        "order": 20,
+        "extensionInfo": {
+          "id": "vscode.markdown-language-features",
+          "displayName": "Markdown Language Features"
+        }
+      },
+      "source": {
+        "id": "vscode.markdown-language-features",
+        "displayName": "Markdown Language Features"
+      },
+      "defaultDefaultValue": "read",
+      "restricted": false
+    },
     "markdown.editor.pasteUrlAsFormattedLink.enabled": {
       "type": "string",
       "scope": 5,
@@ -23598,24 +23822,6 @@
       },
       "default": "",
       "restricted": true
-    },
-    "multiDiffEditor.experimental.fileList": {
-      "type": "boolean",
-      "default": false,
-      "description": "Controls whether newly created multi diff editors support a list of the changed files alongside the diffs. Reload the window to apply this change to existing editors.",
-      "agentsWindow": {
-        "default": true
-      },
-      "scope": 4,
-      "tags": [
-        "experimental"
-      ],
-      "section": {
-        "id": "multiDiffEditor",
-        "title": "Multi Diff Editor"
-      },
-      "defaultDefaultValue": false,
-      "restricted": false
     },
     "multiDiffEditor.experimental.variant": {
       "type": "string",
@@ -25786,15 +25992,27 @@
     "onboarding.developerMode": {
       "type": "object",
       "default": {
+        "chat.agentHost.worktreeSendChoice": false,
         "chat.onboarding.agentPickerInAttachContext": false,
         "chat.onboarding.chatInput": false,
+        "markdownEditor.nudge.preview": false,
+        "markdownEditor.nudge.textEditor": false,
         "workbench.folderLocation.introduction": false
       },
       "properties": {
+        "chat.agentHost.worktreeSendChoice": {
+          "$ref": "#/$defs/_289"
+        },
         "chat.onboarding.agentPickerInAttachContext": {
           "$ref": "#/$defs/_289"
         },
         "chat.onboarding.chatInput": {
+          "$ref": "#/$defs/_289"
+        },
+        "markdownEditor.nudge.preview": {
+          "$ref": "#/$defs/_289"
+        },
+        "markdownEditor.nudge.textEditor": {
           "$ref": "#/$defs/_289"
         },
         "workbench.folderLocation.introduction": {
@@ -25814,8 +26032,11 @@
         "order": 7
       },
       "defaultDefaultValue": {
+        "chat.agentHost.worktreeSendChoice": false,
         "chat.onboarding.agentPickerInAttachContext": false,
         "chat.onboarding.chatInput": false,
+        "markdownEditor.nudge.preview": false,
+        "markdownEditor.nudge.textEditor": false,
         "workbench.folderLocation.introduction": false
       },
       "scope": 4,
@@ -25851,6 +26072,44 @@
         "order": 7
       },
       "defaultDefaultValue": true,
+      "scope": 4,
+      "restricted": false
+    },
+    "onboarding.spotlight.backdrop": {
+      "type": "boolean",
+      "default": true,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "description": "Controls whether onboarding spotlights dim and block the rest of the window behind the highlighted element. When disabled, the rest of the window stays interactive while a spotlight is shown. Takes effect the next time a spotlight is shown.",
+      "section": {
+        "id": "workbench",
+        "title": "Workbench",
+        "order": 7
+      },
+      "defaultDefaultValue": true,
+      "scope": 4,
+      "restricted": false
+    },
+    "onboarding.spotlight.closeButton": {
+      "type": "boolean",
+      "default": false,
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "description": "Controls whether onboarding spotlights show a close button next to the title instead of an End Tour button. Takes effect the next time a spotlight is shown.",
+      "section": {
+        "id": "workbench",
+        "title": "Workbench",
+        "order": 7
+      },
+      "defaultDefaultValue": false,
       "scope": 4,
       "restricted": false
     },
@@ -27301,7 +27560,7 @@
     },
     "scm.structuralDiff.enabled": {
       "type": "boolean",
-      "description": "Controls whether the Source Control view can show the symbols that changed in a file. When enabled and an extension provides structural diffs for the file, use \"Show Structural Diff\" in the \"View & Sort\" menu to show or hide them.",
+      "description": "Controls whether the Source Control view can show the symbols that changed in a file. When enabled and an extension provides structural diffs for the file, they are shown by default. Use \"Show Structural Diff\" in the \"View & Sort\" menu to hide or show them.",
       "default": false,
       "tags": [
         "experimental"
@@ -28829,6 +29088,9 @@
     "sessions.chat.experimental.agentsPickerInAttachContextMenu": {
       "type": "boolean",
       "default": false,
+      "agentsWindow": {
+        "default": true
+      },
       "scope": 4,
       "description": "Controls whether the Agent picker appears in Add Context for chat inputs in the editor and Agents windows when the default agent is selected. While a non-default agent is selected, the picker appears in its usual position.",
       "tags": [
@@ -28852,19 +29114,12 @@
         "ruler"
       ],
       "enumDescriptions": [
-        "Show a minimal handle in the transcript's left gutter that opens a list of prompts on hover.",
+        "Show a handle in the transcript's left gutter. Select a prompt title in the list to jump to it.",
         "Do not show the prompt timeline.",
-        "Show an overview ruler beside the transcript scrollbar that fans into prompt pills on engagement."
+        "Show an overview ruler beside the transcript scrollbar that fans into prompt pills on engagement. Outside the Agents window, the handle in the left gutter is shown instead."
       ],
       "default": "gutter",
-      "description": "Controls how the prompt timeline is displayed next to the chat transcript in the Agents window.",
-      "tags": [
-        "experimental",
-        "onExP"
-      ],
-      "experiment": {
-        "mode": "startup"
-      },
+      "description": "Controls how the prompt timeline is displayed next to the chat transcript.",
       "section": {
         "id": "sessions"
       },
@@ -35186,7 +35441,7 @@
     "workbench.activityBar.autoHide": {
       "type": "boolean",
       "default": false,
-      "markdownDescription": "Controls whether the Activity Bar is automatically hidden when there is only one view container to show. This applies to the Primary and Secondary Side Bars when `#workbench.activityBar.location#` is set to `top` or `bottom`.",
+      "markdownDescription": "Controls whether the Activity Bar is automatically hidden when there is only one view container to show. This applies to the Primary Side Bar when `#workbench.activityBar.location#` is set to `top` or `bottom`, and to the Secondary Side Bar regardless of `#workbench.activityBar.location#`.",
       "agentsWindow": {
         "default": false,
         "readOnly": true
@@ -35487,6 +35742,19 @@
       "tags": [
         "onExP"
       ]
+    },
+    "workbench.browser.userAgent": {
+      "type": "string",
+      "default": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36",
+      "markdownDescription": "The user agent used by the Integrated Browser. Device emulation overrides this value.",
+      "scope": 4,
+      "section": {
+        "id": "workbench",
+        "title": "Workbench",
+        "order": 7
+      },
+      "defaultDefaultValue": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36",
+      "restricted": false
     },
     "workbench.cloudChanges.autoResume": {
       "enum": [
@@ -36300,17 +36568,17 @@
       "scope": 4,
       "restricted": false
     },
-    "workbench.editor.experimental.newTabButton": {
+    "workbench.editor.experimental.emptyEditorHintOpenInMarkdownEditor": {
       "type": "boolean",
+      "default": false,
       "tags": [
         "experimental",
         "onExp"
       ],
-      "markdownDescription": "Controls whether the editor tab bar shows a button to open a new tab, such as a new untitled file or a chat.",
-      "default": false,
       "experiment": {
         "mode": "auto"
       },
+      "markdownDescription": "Controls whether the single line empty editor hint of new untitled files also offers to open the file in the Markdown Editor. Only applies when `#workbench.editor.empty.hint#` is `text`. The list of actions of `#workbench.editor.experimental.emptyEditorHintActions#` takes precedence.",
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -36502,22 +36770,33 @@
       "restricted": false
     },
     "workbench.editor.markdownDefaultEditorInAgentsWindow": {
-      "type": "boolean",
-      "default": true,
+      "type": "string",
+      "enum": [
+        "auto",
+        "off",
+        "on"
+      ],
+      "enumDescriptions": [
+        "Use the Markdown editor unless screen-reader mode is enabled, in which case use the text editor.",
+        "Use Markdown Preview.",
+        "Always use the Markdown editor."
+      ],
+      "default": "auto",
       "tags": [
         "experimental",
+        "accessibility",
         "onExP"
       ],
       "experiment": {
         "mode": "startup"
       },
-      "markdownDescription": "Controls whether the Markdown editor is used as the default editor for Markdown files in the Agents window.",
+      "markdownDescription": "Controls the default editor for Markdown files and diffs in the Agents window. Explicit `#workbench.editorAssociations#` and `#workbench.diffEditorAssociations#` take precedence.",
       "section": {
         "id": "workbench",
         "title": "Workbench",
         "order": 7
       },
-      "defaultDefaultValue": true,
+      "defaultDefaultValue": "auto",
       "scope": 4,
       "restricted": false
     },
@@ -36554,6 +36833,27 @@
         "order": 7
       },
       "defaultDefaultValue": "default",
+      "scope": 4,
+      "restricted": false
+    },
+    "workbench.editor.newTabButton": {
+      "type": "boolean",
+      "tags": [
+        "experimental",
+        "onExp"
+      ],
+      "markdownDescription": "Controls whether the editor tab bar shows a button to open a new tab, such as a new untitled file or a chat.",
+      "default": false,
+      "experiment": {
+        "mode": "auto",
+        "name": "config.workbench.editor.experimental.newTabButton"
+      },
+      "section": {
+        "id": "workbench",
+        "title": "Workbench",
+        "order": 7
+      },
+      "defaultDefaultValue": false,
       "scope": 4,
       "restricted": false
     },
