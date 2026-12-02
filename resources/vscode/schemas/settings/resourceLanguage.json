@@ -1459,6 +1459,7 @@
         "vscode.mermaid-markdown-features",
         "vscode.microsoft-authentication",
         "vscode.npm",
+        "vscode.pdf-preview",
         "vscode.php-language-features",
         "vscode.references-view",
         "vscode.search-result",
@@ -1496,6 +1497,7 @@
         "Mermaid Markdown Features",
         "Microsoft Account",
         "NPM support for VS Code",
+        "PDF Preview",
         "Reference Search View",
         "Search Result",
         "Simple Browser",
@@ -1531,6 +1533,7 @@
         "Adds Mermaid diagram support to built-in chats, Markdown previews, and notebooks.",
         "Microsoft authentication provider",
         "Extension to add task support for npm scripts.",
+        "Provides a built-in preview for PDF files.",
         "Provides rich language support for PHP files.",
         "Reference Search results as separate, stable view in the sidebar",
         "Provides syntax highlighting and language features for tabbed search results.",
@@ -1583,6 +1586,7 @@
         "vscode.mermaid-markdown-features",
         "vscode.microsoft-authentication",
         "vscode.npm",
+        "vscode.pdf-preview",
         "vscode.php-language-features",
         "vscode.references-view",
         "vscode.search-result",
@@ -1620,6 +1624,7 @@
         "Mermaid Markdown Features",
         "Microsoft Account",
         "NPM support for VS Code",
+        "PDF Preview",
         "Reference Search View",
         "Search Result",
         "Simple Browser",
@@ -1655,6 +1660,7 @@
         "Adds Mermaid diagram support to built-in chats, Markdown previews, and notebooks.",
         "Microsoft authentication provider",
         "Extension to add task support for npm scripts.",
+        "Provides a built-in preview for PDF files.",
         "Provides rich language support for PHP files.",
         "Reference Search results as separate, stable view in the sidebar",
         "Provides syntax highlighting and language features for tabbed search results.",
@@ -1858,6 +1864,62 @@
       "scope": 6,
       "restricted": false
     },
+    "editor.experimental.editorViewGlyphCache": {
+      "type": "string",
+      "enum": [
+        "characters",
+        "runs"
+      ],
+      "default": "characters",
+      "enumDescriptions": [
+        "Rasterize each character of ASCII text in a monospace font once per subpixel position, and place it in its cell.",
+        "Rasterize each token's text as one image."
+      ],
+      "markdownDescription": "Controls how the renderer of `#editor.experimentalGpuAcceleration#` `editorView` caches text.",
+      "tags": [
+        "experimental"
+      ],
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": "characters",
+      "scope": 6,
+      "restricted": false
+    },
+    "editor.experimental.editorViewIncrementalRendering": {
+      "type": "boolean",
+      "default": true,
+      "markdownDescription": "Controls whether the renderer of `#editor.experimentalGpuAcceleration#` `editorView` keeps its pixels between frames and redraws only what changed. When off, it redraws every frame in full.",
+      "tags": [
+        "experimental"
+      ],
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": true,
+      "scope": 6,
+      "restricted": false
+    },
+    "editor.experimental.editorViewOverscan": {
+      "type": "boolean",
+      "default": true,
+      "markdownDescription": "Controls whether the renderer of `#editor.experimentalGpuAcceleration#` `editorView` draws beyond the visible part of the editor, so that scrolling moves its picture instead of drawing it again. It applies at whole-number display scales, with `#editor.experimental.editorViewIncrementalRendering#`.",
+      "tags": [
+        "experimental"
+      ],
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": true,
+      "scope": 6,
+      "restricted": false
+    },
     "editor.experimental.preferTreeSitter.css": {
       "type": "boolean",
       "default": false,
@@ -1963,12 +2025,14 @@
         "experimental"
       ],
       "enumDescriptions": [
+        "Use the experimental @vscode/editor-view (Rust/WASM) GPU renderer when the application includes it, and DOM-based rendering otherwise.",
         "Use regular DOM-based rendering.",
         "Use GPU acceleration."
       ],
       "description": "Controls whether to use the experimental GPU acceleration to render the editor.",
       "type": "string",
       "enum": [
+        "editorView",
         "off",
         "on"
       ],
@@ -5120,6 +5184,22 @@
       "scope": 6,
       "restricted": false
     },
+    "editor.suggest.reopenOnDelete": {
+      "type": "boolean",
+      "default": false,
+      "tags": [
+        "advanced"
+      ],
+      "description": "Controls whether Backspace shows suggestions again after they closed because nothing matched what was typed, and keeps them open when it deletes back to a trigger character.",
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": false,
+      "scope": 6,
+      "restricted": false
+    },
     "editor.suggest.selectionMode": {
       "type": "string",
       "enum": [
@@ -6239,7 +6319,9 @@
           "cp950",
           "eucjp",
           "euckr",
+          "gb18030",
           "gb2312",
+          "gbk",
           "iso88592",
           "iso88595",
           "iso88597",
@@ -6261,7 +6343,9 @@
           "Traditional Chinese (Big5)",
           "Japanese (EUC-JP)",
           "Korean (EUC-KR)",
+          "Simplified Chinese (GB18030)",
           "Simplified Chinese (GB 2312)",
+          "Simplified Chinese (GBK)",
           "Central European (ISO 8859-2)",
           "Cyrillic (ISO 8859-5)",
           "Greek (ISO 8859-7)",
@@ -6279,7 +6363,7 @@
         ]
       },
       "default": [],
-      "markdownDescription": "List of character set encodings that the editor should attempt to guess. If guessing fails for non-UTF-8 content, a legacy encoding is used only if it is the only lossless match among the candidates. If no encoding can be determined, `#files.encoding#` is respected.",
+      "markdownDescription": "List of character set encodings that the editor should attempt to guess. Candidates that cannot be told apart, such as `gbk` and `gb18030`, are tried in the order listed. If guessing fails for non-UTF-8 content, a legacy encoding is used only if all lossless matches among the candidates decode the content the same way. If no encoding can be determined, `#files.encoding#` is respected.",
       "scope": 6,
       "section": {
         "id": "files",

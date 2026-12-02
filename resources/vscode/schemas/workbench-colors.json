@@ -25,7 +25,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -47,7 +47,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_55"
+          "$ref": "#/$defs/_56"
         }
       ]
     },
@@ -80,7 +80,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -335,7 +335,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -346,7 +346,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -412,7 +412,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -449,6 +449,73 @@
         }
       ]
     },
+    "agentsCIBanner.border": {
+      "description": "Border color of the banner shown above the chat input when a pull request has failing checks. Its background is a tint of this color.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_91"
+        }
+      ]
+    },
+    "agentsCIBanner.buttonBackground": {
+      "description": "Background color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "type": "string",
+          "format": "color-hex",
+          "defaultSnippets": [
+            {
+              "body": "${1:#b35900}"
+            }
+          ]
+        }
+      ]
+    },
+    "agentsCIBanner.buttonForeground": {
+      "description": "Foreground color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_2"
+        }
+      ]
+    },
+    "agentsCIBanner.buttonHoverBackground": {
+      "description": "Background color of the primary action, such as Fix Checks, when hovered in the banner shown when a pull request has failing checks.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "type": "string",
+          "format": "color-hex",
+          "defaultSnippets": [
+            {
+              "body": "${1:#9e4a00}"
+            }
+          ]
+        }
+      ]
+    },
+    "agentsCIBanner.iconForeground": {
+      "description": "Icon color of the banner shown above the chat input when a pull request has failing checks.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_91"
+        }
+      ]
+    },
     "agentsDetail.background": {
       "description": "Background color of the docked details pane in the agent sessions window.",
       "oneOf": [
@@ -467,7 +534,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -534,7 +601,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -545,7 +612,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -584,7 +651,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -617,7 +684,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -695,7 +762,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_39"
+          "$ref": "#/$defs/_40"
         }
       ]
     },
@@ -706,13 +773,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "type": "string",
-          "format": "color-hex",
-          "defaultSnippets": [
-            {
-              "body": "${1:#d18616}"
-            }
-          ]
+          "$ref": "#/$defs/_91"
         }
       ]
     },
@@ -745,7 +806,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_43"
+          "$ref": "#/$defs/_44"
         }
       ]
     },
@@ -756,7 +817,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -833,7 +894,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -888,7 +949,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -899,7 +960,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -910,7 +971,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_38"
+          "$ref": "#/$defs/_39"
         }
       ]
     },
@@ -982,7 +1043,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_39"
+          "$ref": "#/$defs/_40"
         }
       ]
     },
@@ -993,7 +1054,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_38"
+          "$ref": "#/$defs/_39"
         }
       ]
     },
@@ -1004,7 +1065,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_41"
+          "$ref": "#/$defs/_42"
         }
       ]
     },
@@ -1049,7 +1110,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_42"
+          "$ref": "#/$defs/_43"
         }
       ]
     },
@@ -1077,7 +1138,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_40"
+          "$ref": "#/$defs/_41"
         }
       ]
     },
@@ -1110,7 +1171,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_51"
+          "$ref": "#/$defs/_52"
         }
       ]
     },
@@ -1326,7 +1387,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_93"
+          "$ref": "#/$defs/_94"
         }
       ]
     },
@@ -1386,7 +1447,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_40"
+          "$ref": "#/$defs/_41"
         }
       ]
     },
@@ -1408,7 +1469,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_41"
+          "$ref": "#/$defs/_42"
         }
       ]
     },
@@ -1671,7 +1732,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -1693,7 +1754,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -2014,7 +2075,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_33"
+          "$ref": "#/$defs/_34"
         }
       ]
     },
@@ -2053,7 +2114,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_91"
+          "$ref": "#/$defs/_92"
         }
       ]
     },
@@ -2075,7 +2136,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -2097,7 +2158,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -2108,7 +2169,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_91"
+          "$ref": "#/$defs/_92"
         }
       ]
     },
@@ -2119,7 +2180,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_91"
+          "$ref": "#/$defs/_92"
         }
       ]
     },
@@ -2130,7 +2191,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -2141,15 +2202,15 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
     "debugIcon.stepOutForeground": {
-      "$ref": "#/$defs/_98"
+      "$ref": "#/$defs/_99"
     },
     "debugIcon.stepOverForeground": {
-      "$ref": "#/$defs/_98"
+      "$ref": "#/$defs/_99"
     },
     "debugIcon.stopForeground": {
       "description": "Debug toolbar icon for stop.",
@@ -2571,7 +2632,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -2659,7 +2720,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -2670,7 +2731,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -2692,7 +2753,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -2753,7 +2814,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_7"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -3261,7 +3322,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_43"
+          "$ref": "#/$defs/_44"
         }
       ]
     },
@@ -3272,7 +3333,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -3363,7 +3424,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3374,7 +3435,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3385,7 +3446,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3452,7 +3513,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3463,7 +3524,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3474,7 +3535,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3485,7 +3546,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3496,7 +3557,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3507,7 +3568,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3518,7 +3579,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3529,7 +3590,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3540,7 +3601,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3551,7 +3612,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3562,7 +3623,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3573,7 +3634,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -3871,7 +3932,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -3954,7 +4015,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -4015,7 +4076,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -4130,6 +4191,17 @@
         }
       ]
     },
+    "editorHoverWidget.linkForeground": {
+      "description": "Foreground color of links in hovers. When not set, the text link colors are used.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
     "editorHoverWidget.statusBarBackground": {
       "description": "Background color of the editor hover status bar.",
       "oneOf": [
@@ -4137,7 +4209,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_30"
+          "$ref": "#/$defs/_31"
         }
       ]
     },
@@ -4183,7 +4255,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4194,7 +4266,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4205,7 +4277,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4216,7 +4288,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4227,7 +4299,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4273,7 +4345,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4284,7 +4356,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4295,7 +4367,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4306,7 +4378,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4317,7 +4389,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -4361,7 +4433,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_32"
+          "$ref": "#/$defs/_33"
         }
       ]
     },
@@ -4372,7 +4444,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_31"
+          "$ref": "#/$defs/_32"
         }
       ]
     },
@@ -4383,7 +4455,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_32"
+          "$ref": "#/$defs/_33"
         }
       ]
     },
@@ -4394,7 +4466,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_31"
+          "$ref": "#/$defs/_32"
         }
       ]
     },
@@ -4405,7 +4477,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_32"
+          "$ref": "#/$defs/_33"
         }
       ]
     },
@@ -4416,7 +4488,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_31"
+          "$ref": "#/$defs/_32"
         }
       ]
     },
@@ -4427,7 +4499,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_33"
+          "$ref": "#/$defs/_34"
         }
       ]
     },
@@ -4438,7 +4510,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_33"
+          "$ref": "#/$defs/_34"
         }
       ]
     },
@@ -4449,7 +4521,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -4593,7 +4665,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_92"
+          "$ref": "#/$defs/_93"
         }
       ]
     },
@@ -4698,7 +4770,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -4709,7 +4781,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -4720,7 +4792,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -4834,7 +4906,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_92"
+          "$ref": "#/$defs/_93"
         }
       ]
     },
@@ -4898,7 +4970,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_37"
+          "$ref": "#/$defs/_38"
         }
       ]
     },
@@ -4909,7 +4981,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -4920,7 +4992,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_37"
+          "$ref": "#/$defs/_38"
         }
       ]
     },
@@ -4950,7 +5022,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_37"
+          "$ref": "#/$defs/_38"
         }
       ]
     },
@@ -5330,7 +5402,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -5341,7 +5413,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -5352,7 +5424,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_38"
+          "$ref": "#/$defs/_39"
         }
       ]
     },
@@ -5469,7 +5541,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_94"
+          "$ref": "#/$defs/_95"
         }
       ]
     },
@@ -5513,7 +5585,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_31"
+          "$ref": "#/$defs/_32"
         }
       ]
     },
@@ -5568,7 +5640,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -5601,7 +5673,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -5684,7 +5756,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -5706,7 +5778,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_36"
+          "$ref": "#/$defs/_37"
         }
       ]
     },
@@ -5751,7 +5823,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -6053,7 +6125,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -6064,7 +6136,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -6097,7 +6169,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_55"
+          "$ref": "#/$defs/_56"
         }
       ]
     },
@@ -6130,7 +6202,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_54"
+          "$ref": "#/$defs/_55"
         }
       ]
     },
@@ -6158,7 +6230,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_50"
+          "$ref": "#/$defs/_51"
         }
       ]
     },
@@ -6197,7 +6269,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -6275,7 +6347,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -6337,7 +6409,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_38"
+          "$ref": "#/$defs/_39"
         }
       ]
     },
@@ -6348,7 +6420,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_52"
+          "$ref": "#/$defs/_53"
         }
       ]
     },
@@ -6359,7 +6431,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_52"
+          "$ref": "#/$defs/_53"
         }
       ]
     },
@@ -6370,7 +6442,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_43"
+          "$ref": "#/$defs/_44"
         }
       ]
     },
@@ -6381,7 +6453,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -6492,7 +6564,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_43"
+          "$ref": "#/$defs/_44"
         }
       ]
     },
@@ -6547,7 +6619,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_46"
+          "$ref": "#/$defs/_47"
         }
       ]
     },
@@ -6591,7 +6663,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -6602,7 +6674,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -6624,7 +6696,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_47"
+          "$ref": "#/$defs/_48"
         }
       ]
     },
@@ -6635,7 +6707,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -6657,7 +6729,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_50"
+          "$ref": "#/$defs/_51"
         }
       ]
     },
@@ -6668,7 +6740,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -6679,7 +6751,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_36"
+          "$ref": "#/$defs/_37"
         }
       ]
     },
@@ -6701,7 +6773,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_42"
+          "$ref": "#/$defs/_43"
         }
       ]
     },
@@ -6723,7 +6795,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_41"
+          "$ref": "#/$defs/_42"
         }
       ]
     },
@@ -6745,7 +6817,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_94"
+          "$ref": "#/$defs/_95"
         }
       ]
     },
@@ -6800,7 +6872,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -7441,7 +7513,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -7505,7 +7577,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -7516,7 +7588,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_43"
+          "$ref": "#/$defs/_44"
         }
       ]
     },
@@ -7527,7 +7599,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -7566,7 +7638,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7577,7 +7649,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7588,7 +7660,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -7610,7 +7682,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_46"
+          "$ref": "#/$defs/_47"
         }
       ]
     },
@@ -7632,7 +7704,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_46"
+          "$ref": "#/$defs/_47"
         }
       ]
     },
@@ -7654,7 +7726,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_49"
+          "$ref": "#/$defs/_50"
         }
       ]
     },
@@ -7691,6 +7763,39 @@
         }
       ]
     },
+    "modernSideBar.background": {
+      "description": "Background color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
+    "modernSideBar.border": {
+      "description": "Border color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
+    "modernSideBar.foreground": {
+      "description": "Foreground color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
     "modernTab.activeBackground": {
       "description": "Background color of active tabs when the modern tab style is enabled.",
       "oneOf": [
@@ -7698,7 +7803,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7709,7 +7814,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_44"
+          "$ref": "#/$defs/_45"
         }
       ]
     },
@@ -7720,7 +7825,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_46"
+          "$ref": "#/$defs/_47"
         }
       ]
     },
@@ -7753,7 +7858,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -7797,7 +7902,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7808,7 +7913,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -7913,7 +8018,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7957,7 +8062,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7968,7 +8073,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -7996,7 +8101,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_91"
+          "$ref": "#/$defs/_92"
         }
       ]
     },
@@ -8062,7 +8167,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_91"
+          "$ref": "#/$defs/_92"
         }
       ]
     },
@@ -8216,7 +8321,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8321,7 +8426,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8354,7 +8459,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -8431,7 +8536,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8464,7 +8569,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8475,7 +8580,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8486,7 +8591,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8497,7 +8602,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -8819,7 +8924,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_55"
+          "$ref": "#/$defs/_56"
         }
       ]
     },
@@ -8885,7 +8990,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_54"
+          "$ref": "#/$defs/_55"
         }
       ]
     },
@@ -9065,7 +9170,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9076,7 +9181,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_39"
+          "$ref": "#/$defs/_40"
         }
       ]
     },
@@ -9087,7 +9192,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_42"
+          "$ref": "#/$defs/_43"
         }
       ]
     },
@@ -9198,7 +9303,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -9376,7 +9481,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9387,7 +9492,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -9454,7 +9559,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9465,7 +9570,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_53"
+          "$ref": "#/$defs/_54"
         }
       ]
     },
@@ -9487,7 +9592,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9542,7 +9647,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9575,7 +9680,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9608,7 +9713,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9680,7 +9785,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9702,7 +9807,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -9768,7 +9873,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -9974,7 +10079,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -9996,7 +10101,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -10018,7 +10123,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_87"
+          "$ref": "#/$defs/_12"
         }
       ]
     },
@@ -10040,7 +10145,13 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_85"
+          "type": "string",
+          "format": "color-hex",
+          "defaultSnippets": [
+            {
+              "body": "${1:#2b718f}"
+            }
+          ]
         }
       ]
     },
@@ -10123,7 +10234,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -10233,7 +10344,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -10255,7 +10366,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -10299,7 +10410,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -10508,7 +10619,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -10541,7 +10652,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_56"
+          "$ref": "#/$defs/_30"
         }
       ]
     },
@@ -10646,7 +10757,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -10817,7 +10928,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -10828,7 +10939,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_47"
+          "$ref": "#/$defs/_48"
         }
       ]
     },
@@ -10980,7 +11091,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_99"
+          "$ref": "#/$defs/_100"
         }
       ]
     },
@@ -11076,7 +11187,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_99"
+          "$ref": "#/$defs/_100"
         }
       ]
     },
@@ -11104,7 +11215,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -11197,7 +11308,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_38"
+          "$ref": "#/$defs/_39"
         }
       ]
     },
@@ -11337,7 +11448,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_45"
+          "$ref": "#/$defs/_46"
         }
       ]
     },
@@ -11348,7 +11459,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -11465,7 +11576,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -11564,7 +11675,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         }
       ]
     },
@@ -11713,7 +11824,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_92"
+          "$ref": "#/$defs/_93"
         }
       ]
     },
@@ -11724,7 +11835,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_92"
+          "$ref": "#/$defs/_93"
         }
       ]
     },
@@ -11746,7 +11857,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_96"
+          "$ref": "#/$defs/_97"
         }
       ]
     },
@@ -11768,7 +11879,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_96"
+          "$ref": "#/$defs/_97"
         }
       ]
     },
@@ -11807,7 +11918,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_48"
+          "$ref": "#/$defs/_49"
         }
       ]
     },
@@ -11846,7 +11957,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_97"
+          "$ref": "#/$defs/_98"
         }
       ]
     },
@@ -11868,7 +11979,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_97"
+          "$ref": "#/$defs/_98"
         }
       ]
     },
@@ -12051,7 +12162,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_95"
+          "$ref": "#/$defs/_96"
         }
       ]
     },
@@ -12062,7 +12173,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_95"
+          "$ref": "#/$defs/_96"
         }
       ]
     },
@@ -12184,7 +12295,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -12301,7 +12412,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_51"
+          "$ref": "#/$defs/_52"
         }
       ]
     },
@@ -12329,7 +12440,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_52"
+          "$ref": "#/$defs/_53"
         }
       ]
     },
@@ -12379,7 +12490,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_35"
+          "$ref": "#/$defs/_36"
         }
       ]
     },
@@ -12412,7 +12523,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_93"
+          "$ref": "#/$defs/_94"
         }
       ]
     },
@@ -12423,7 +12534,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_30"
+          "$ref": "#/$defs/_31"
         }
       ]
     },
@@ -12445,7 +12556,7 @@
           "$ref": "#/$defs/_1"
         },
         {
-          "$ref": "#/$defs/_36"
+          "$ref": "#/$defs/_37"
         }
       ]
     },
@@ -12752,7 +12863,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#262829}"
+          "body": "${1:#3994bc}"
         }
       ]
     },
@@ -12761,7 +12872,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#969696}"
+          "body": "${1:#262829}"
         }
       ]
     },
@@ -12770,7 +12881,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#307e9f1a}"
+          "body": "${1:#969696}"
         }
       ]
     },
@@ -12779,7 +12890,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#ffcc00}"
+          "body": "${1:#307e9f1a}"
         }
       ]
     },
@@ -12788,7 +12899,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#75beff}"
+          "body": "${1:#ffcc00}"
         }
       ]
     },
@@ -12797,7 +12908,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#191a1b}"
+          "body": "${1:#75beff}"
         }
       ]
     },
@@ -12806,11 +12917,20 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#0000005c}"
+          "body": "${1:#191a1b}"
         }
       ]
     },
     "_37": {
+      "type": "string",
+      "format": "color-hex",
+      "defaultSnippets": [
+        {
+          "body": "${1:#0000005c}"
+        }
+      ]
+    },
+    "_38": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12821,7 +12941,7 @@
       "pattern": "^#(?:(?<rgba>[0-9a-fA-f]{3}[0-9a-eA-E])|(?:[0-9a-fA-F]{6}(?:(?![fF]{2})(?:[0-9a-fA-F]{2}))))?$",
       "patternErrorMessage": "This color must be transparent or it will obscure content"
     },
-    "_38": {
+    "_39": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12830,7 +12950,7 @@
         }
       ]
     },
-    "_39": {
+    "_40": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12839,7 +12959,7 @@
         }
       ]
     },
-    "_40": {
+    "_41": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12848,7 +12968,7 @@
         }
       ]
     },
-    "_41": {
+    "_42": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12857,7 +12977,7 @@
         }
       ]
     },
-    "_42": {
+    "_43": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12866,7 +12986,7 @@
         }
       ]
     },
-    "_43": {
+    "_44": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12875,7 +12995,7 @@
         }
       ]
     },
-    "_44": {
+    "_45": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12884,7 +13004,7 @@
         }
       ]
     },
-    "_45": {
+    "_46": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12893,7 +13013,7 @@
         }
       ]
     },
-    "_46": {
+    "_47": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12902,7 +13022,7 @@
         }
       ]
     },
-    "_47": {
+    "_48": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12911,7 +13031,7 @@
         }
       ]
     },
-    "_48": {
+    "_49": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12920,7 +13040,7 @@
         }
       ]
     },
-    "_49": {
+    "_50": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12929,7 +13049,7 @@
         }
       ]
     },
-    "_50": {
+    "_51": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12938,7 +13058,7 @@
         }
       ]
     },
-    "_51": {
+    "_52": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12947,7 +13067,7 @@
         }
       ]
     },
-    "_52": {
+    "_53": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12956,7 +13076,7 @@
         }
       ]
     },
-    "_53": {
+    "_54": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12965,7 +13085,7 @@
         }
       ]
     },
-    "_54": {
+    "_55": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
@@ -12974,21 +13094,12 @@
         }
       ]
     },
-    "_55": {
-      "type": "string",
-      "format": "color-hex",
-      "defaultSnippets": [
-        {
-          "body": "${1:#313233}"
-        }
-      ]
-    },
     "_56": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#3994bc}"
+          "body": "${1:#313233}"
         }
       ]
     },
@@ -13307,7 +13418,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#89d185}"
+          "body": "${1:#d18616}"
         }
       ]
     },
@@ -13316,7 +13427,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#57ab5a2e}"
+          "body": "${1:#89d185}"
         }
       ]
     },
@@ -13325,7 +13436,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#ffffff1a}"
+          "body": "${1:#57ab5a2e}"
         }
       ]
     },
@@ -13334,7 +13445,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#ff8e00}"
+          "body": "${1:#ffffff1a}"
         }
       ]
     },
@@ -13343,7 +13454,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#f4706774}"
+          "body": "${1:#ff8e00}"
         }
       ]
     },
@@ -13352,7 +13463,7 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#f48771b3}"
+          "body": "${1:#f4706774}"
         }
       ]
     },
@@ -13361,22 +13472,31 @@
       "format": "color-hex",
       "defaultSnippets": [
         {
-          "body": "${1:#848484b3}"
+          "body": "${1:#f48771b3}"
         }
       ]
     },
     "_98": {
+      "type": "string",
+      "format": "color-hex",
+      "defaultSnippets": [
+        {
+          "body": "${1:#848484b3}"
+        }
+      ]
+    },
+    "_99": {
       "description": "Debug toolbar icon for step over.",
       "oneOf": [
         {
-          "$ref": "#/$defs/_34"
+          "$ref": "#/$defs/_35"
         },
         {
           "$ref": "#/$defs/_1"
         }
       ]
     },
-    "_99": {
+    "_100": {
       "type": "string",
       "format": "color-hex",
       "defaultSnippets": [

@@ -1143,26 +1143,33 @@
         },
         "css": {
           "description": "Contributes CSS files to be loaded in the workbench.",
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "description": "Path to the CSS file. The path is relative to the extension folder.",
-                "type": "string"
-              }
-            },
-            "required": [
-              "path"
-            ]
-          },
-          "defaultSnippets": [
+          "anyOf": [
             {
-              "body": [
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "description": "Path to the CSS file. The path is relative to the extension folder.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              },
+              "defaultSnippets": [
                 {
-                  "path": "${1:styles.css}"
+                  "body": [
+                    {
+                      "path": "${1:styles.css}"
+                    }
+                  ]
                 }
               ]
+            },
+            {
+              "type": "object"
             }
           ]
         },
@@ -1193,6 +1200,10 @@
             ],
             "additionalProperties": false,
             "properties": {
+              "accessibilityHelpContent": {
+                "type": "string",
+                "markdownDescription": "When the accessibility help dialog is invoked in the custom editor, this content will be presented to the user as a markdown string. Keybindings will be resolved when provided in the format of <keybinding:commandId>. Requires the `contribAccessibilityHelpContent` API proposal."
+              },
               "displayName": {
                 "type": "string",
                 "description": "Human readable name of the custom editor. This is displayed to users when selecting which editor to use."
@@ -2302,6 +2313,12 @@
                       "metered-connection",
                       "report-question",
                       "trophy",
+                      "compare",
+                      "git-branch-checkout",
+                      "mcp-compact",
+                      "terminal-secure-compact",
+                      "thinking-compact",
+                      "tools-compact",
                       "dialog-error",
                       "dialog-warning",
                       "dialog-info",
@@ -2325,8 +2342,6 @@
                       "workspace-unspecified",
                       "lightbulb-sparkle-autofix",
                       "debug-breakpoint-pending",
-                      "compare",
-                      "git-branch-checkout",
                       "widget-close",
                       "goto-previous-location",
                       "goto-next-location",
@@ -2368,7 +2383,9 @@
                       "multi-diff-editor-label-icon",
                       "view-pane-container-expanded",
                       "view-pane-container-collapsed",
+                      "review-comment-avatar",
                       "review-comment-collapse",
+                      "review-comment-thread",
                       "review-comment-close",
                       "comments-view-icon",
                       "rerun-task",
@@ -2554,6 +2571,8 @@
                       "chat-model-provider-xai",
                       "chat-model-provider-generic",
                       "chat-model-provider-generic-compact",
+                      "chat-model-router",
+                      "model-routers-editor-label-icon",
                       "extension-default-icon",
                       "extensions-verified-publisher",
                       "terminal-view-icon",
@@ -3491,9 +3510,13 @@
                       "",
                       "",
                       "",
+                      "",
+                      "",
+                      "",
+                      "",
+                      "",
+                      "",
                       "Icon for breakpoints waiting on another breakpoint.",
-                      "",
-                      "",
                       "Icon for the close action in widgets.",
                       "Icon for goto previous editor location.",
                       "Icon for goto next editor location.",
@@ -3535,7 +3558,9 @@
                       "Icon of the multi diff editor label.",
                       "Icon for an expanded view pane container.",
                       "Icon for a collapsed view pane container.",
+                      "Icon for a comment author without an avatar.",
                       "Icon to collapse a review comment.",
+                      "Icon for a comment thread.",
                       "Icon to close a floating review comment.",
                       "View icon of the comments view.",
                       "View icon of the rerun task.",
@@ -3721,6 +3746,8 @@
                       "Icon for xAI models.",
                       "Icon for other model providers.",
                       "Compact icon for other model providers.",
+                      "Icon for model routers.",
+                      "Icon of the Model Routers editor label.",
                       "Icon used for the default extension in the extensions view and editor.",
                       "Icon used for the verified extension publisher in the extensions view and editor.",
                       "View icon of the terminal view.",
@@ -6834,6 +6861,7 @@
           "testObserver",
           "testRelatedCode",
           "textDocumentChangeReason",
+          "textDocumentReadonly",
           "textEditorDiffInformation",
           "textSearchComplete2",
           "textSearchProvider",
@@ -6848,6 +6876,8 @@
           "tunnelFactory",
           "tunnels",
           "valueSelectionInQuickPick",
+          "workbenchMode",
+          "workspaceEditUndoStops",
           "workspaceFolderLocations",
           "workspaceTrust"
         ],
@@ -7024,6 +7054,7 @@
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.testObserver.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.testRelatedCode.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.textDocumentChangeReason.d.ts",
+          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.textDocumentReadonly.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.textEditorDiffInformation.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.textSearchComplete2.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.textSearchProvider.d.ts",
@@ -7038,6 +7069,8 @@
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.tunnelFactory.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.tunnels.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.valueSelectionInQuickPick.d.ts",
+          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workbenchMode.d.ts",
+          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workspaceEditUndoStops.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workspaceFolderLocations.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.workspaceTrust.d.ts"
         ]
@@ -7313,6 +7346,7 @@
         "editor.hoverHighlightBackground",
         "editorHoverWidget.background",
         "editorHoverWidget.foreground",
+        "editorHoverWidget.linkForeground",
         "editorHoverWidget.border",
         "editorHoverWidget.statusBarBackground",
         "editorInlayHint.foreground",
@@ -7538,6 +7572,7 @@
         "editorOverviewRuler.border",
         "editorOverviewRuler.background",
         "editorGutter.background",
+        "editorGutter.foldingControlForeground",
         "editorUnnecessaryCode.border",
         "editorUnnecessaryCode.opacity",
         "editorGhostText.border",
@@ -7624,7 +7659,6 @@
         "peekViewEditor.matchHighlightBorder",
         "editor.foldBackground",
         "editor.foldPlaceholderForeground",
-        "editorGutter.foldingControlForeground",
         "editorMarkerNavigationError.background",
         "editorMarkerNavigationError.headerBackground",
         "editorMarkerNavigationWarning.background",
@@ -7814,6 +7848,9 @@
         "surface.border",
         "editor.border",
         "modernPanel.border",
+        "modernSideBar.background",
+        "modernSideBar.foreground",
+        "modernSideBar.border",
         "modernSash.gripForeground",
         "modernTab.activeBackground",
         "modernTab.activeForeground",
@@ -7973,6 +8010,11 @@
         "inactiveSessionView.background",
         "activeSessionView.foreground",
         "inactiveSessionView.foreground",
+        "agentsCIBanner.border",
+        "agentsCIBanner.iconForeground",
+        "agentsCIBanner.buttonBackground",
+        "agentsCIBanner.buttonForeground",
+        "agentsCIBanner.buttonHoverBackground",
         "agentsWindowGraphic.orange",
         "ports.iconRunningProcessForeground",
         "settings.headerForeground",
@@ -8322,6 +8364,7 @@
         "Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations.",
         "Background color of the editor hover.",
         "Foreground color of the editor hover.",
+        "Foreground color of links in hovers. When not set, the text link colors are used.",
         "Border color of the editor hover.",
         "Background color of the editor hover status bar.",
         "Foreground color of inline hints",
@@ -8547,6 +8590,7 @@
         "Color of the overview ruler border.",
         "Background color of the editor overview ruler.",
         "Background color of the editor gutter. The gutter contains the glyph margins and the line numbers.",
+        "Color of the folding control in the editor gutter.",
         "Border color of unnecessary (unused) source code in the editor.",
         "Opacity of unnecessary (unused) source code in the editor. For example, \"#000000c0\" will render the code with 75% opacity. For high contrast themes, use the  'editorUnnecessaryCode.border' theme color to underline unnecessary code instead of fading it out.",
         "Border color of ghost text in the editor.",
@@ -8633,7 +8677,6 @@
         "Match highlight border in the peek view editor.",
         "Background color behind folded ranges. The color must not be opaque so as not to hide underlying decorations.",
         "Color of the collapsed text after the first line of a folded range.",
-        "Color of the folding control in the editor gutter.",
         "Editor marker navigation widget error color.",
         "Editor marker navigation widget error heading background.",
         "Editor marker navigation widget warning color.",
@@ -8823,6 +8866,9 @@
         "Border color of framed container surfaces (\"cards\"), such as the floating workbench panels in the modern layout.",
         "Border color of the editor surface in the modern layout.",
         "Border color of the panel surface when the modern UI is enabled.",
+        "Background color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+        "Foreground color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+        "Border color of the primary and secondary side bar surfaces when the modern UI is enabled.",
         "Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled.",
         "Background color of active tabs when the modern tab style is enabled.",
         "Foreground color of active tabs when the modern tab style is enabled.",
@@ -8982,6 +9028,11 @@
         "Background color of an inactive session view in the agent sessions window.",
         "Foreground color of an active session view in the agent sessions window.",
         "Foreground color of an inactive session view in the agent sessions window.",
+        "Border color of the banner shown above the chat input when a pull request has failing checks. Its background is a tint of this color.",
+        "Icon color of the banner shown above the chat input when a pull request has failing checks.",
+        "Background color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+        "Foreground color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+        "Background color of the primary action, such as Fix Checks, when hovered in the banner shown when a pull request has failing checks.",
         "Orange used for a project and for code in the graphic that explains the Agents window on the Welcome page.",
         "The color of the icon for a port that has an associated running process.",
         "The foreground color for a section header or active title.",
