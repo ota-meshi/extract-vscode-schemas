@@ -1208,6 +1208,11 @@
                 "type": "string",
                 "description": "Human readable name of the custom editor. This is displayed to users when selecting which editor to use."
               },
+              "maxFileSize": {
+                "type": "number",
+                "minimum": 0,
+                "markdownDescription": "Maximum size in bytes of files the custom editor is used for automatically. Larger files open in the text editor unless the user explicitly picks the custom editor with `Reopen Editor With`."
+              },
               "priority": {
                 "markdownDescription": "Controls if the custom editor is enabled automatically when the user opens a file or diff editor. This may be overridden by users using the `workbench.editorAssociations` or `workbench.diffEditorAssociations` setting. When omitted, the custom editor defaults to `default` for the normal editor and `explicit` for diff editors, so it is not used for diffs unless it opts in.",
                 "anyOf": [
@@ -1288,6 +1293,10 @@
               "viewType": {
                 "type": "string",
                 "markdownDescription": "Identifier for the custom editor. This must be unique across all custom editors, so we recommend including your extension id as part of `viewType`. The `viewType` is used when registering custom editors with `vscode.registerCustomEditorProvider` and in the `onCustomEditor:${id}` [activation event](https://code.visualstudio.com/api/references/activation-events)."
+              },
+              "when": {
+                "type": "string",
+                "markdownDescription": "Condition which must be true to enable the custom editor. When it is false, the custom editor is not offered, and resources associated with it open in the text editor."
               }
             }
           }
@@ -2547,6 +2556,7 @@
                       "debug-console-evaluation-input",
                       "debug-console-evaluation-prompt",
                       "debug-inspect-memory",
+                      "model-routers-editor-label-icon",
                       "ai-customization-view-icon",
                       "ai-customization-agent",
                       "ai-customization-skill",
@@ -2572,7 +2582,6 @@
                       "chat-model-provider-generic",
                       "chat-model-provider-generic-compact",
                       "chat-model-router",
-                      "model-routers-editor-label-icon",
                       "extension-default-icon",
                       "extensions-verified-publisher",
                       "terminal-view-icon",
@@ -3722,6 +3731,7 @@
                       "Icon for the debug evaluation input marker.",
                       "Icon for the debug evaluation prompt.",
                       "Icon for the inspect memory action.",
+                      "Icon of the Model Routers editor label.",
                       "Icon for the Agent Customization view.",
                       "Icon for custom agents.",
                       "Icon for skills.",
@@ -3747,7 +3757,6 @@
                       "Icon for other model providers.",
                       "Compact icon for other model providers.",
                       "Icon for model routers.",
-                      "Icon of the Model Routers editor label.",
                       "Icon used for the default extension in the extensions view and editor.",
                       "Icon used for the verified extension publisher in the extensions view and editor.",
                       "View icon of the terminal view.",
@@ -6691,7 +6700,6 @@
         "enum": [
           "activeComment",
           "agentEditorComments",
-          "agentSessionsWorkspace",
           "agentsWindowConfiguration",
           "aiRelatedInformation",
           "aiSettingsSearch",
@@ -6884,7 +6892,6 @@
         "markdownEnumDescriptions": [
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.activeComment.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.agentEditorComments.d.ts",
-          "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.agentSessionsWorkspace.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.agentsWindowConfiguration.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.aiRelatedInformation.d.ts",
           "https://raw.githubusercontent.com/microsoft/vscode/main/src/vscode-dts/vscode.proposed.aiSettingsSearch.d.ts",
@@ -7801,6 +7808,7 @@
         "panel.background",
         "panel.border",
         "panelTitle.border",
+        "panelTitle.connectedTabsBorder",
         "panelTitle.activeForeground",
         "panelTitle.inactiveForeground",
         "panelTitle.activeBorder",
@@ -7835,6 +7843,7 @@
         "sideBarTitle.background",
         "sideBarTitle.foreground",
         "sideBarTitle.border",
+        "sideBarTitle.connectedTabsBorder",
         "sideBar.dropBackground",
         "sideBarSectionHeader.background",
         "sideBarSectionHeader.foreground",
@@ -8759,7 +8768,7 @@
         "Background color of an empty editor group. Editor groups are the containers of editors.",
         "Border color of an empty editor group that is focused. Editor groups are the containers of editors.",
         "Background color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.",
-        "Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.",
+        "Background color of connected tab strips in editor group and pane headers when the modern UI is enabled.",
         "Border color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.",
         "Background color of the editor group title header when (`\"workbench.editor.showTabs\": \"single\"`). Editor groups are the containers of editors.",
         "Border color of the editor group title header. Editor groups are the containers of editors.",
@@ -8819,6 +8828,7 @@
         "Panel background color. Panels are shown below the editor area and contain views like output and integrated terminal.",
         "Panel border color to separate the panel from the editor. Panels are shown below the editor area and contain views like output and integrated terminal.",
         "Panel title border color on the bottom, separating the title from the views. Panels are shown below the editor area and contain views like output and integrated terminal.",
+        "Border color of connected panel tabs when the modern UI is enabled.",
         "Title color for the active panel. Panels are shown below the editor area and contain views like output and integrated terminal.",
         "Title color for the inactive panel. Panels are shown below the editor area and contain views like output and integrated terminal.",
         "Border color for the active panel title. Panels are shown below the editor area and contain views like output and integrated terminal.",
@@ -8853,6 +8863,7 @@
         "Side bar title background color. The side bar is the container for views like explorer and search.",
         "Side bar title foreground color. The side bar is the container for views like explorer and search.",
         "Side bar title border color on the bottom, separating the title from the views. The side bar is the container for views like explorer and search.",
+        "Border color of connected tabs in the primary and secondary side bars when the modern UI is enabled.",
         "Drag and drop feedback color for the side bar sections. The color should have transparency so that the side bar sections can still shine through. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar.",
         "Side bar section header background color. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar.",
         "Side bar section header foreground color. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar.",

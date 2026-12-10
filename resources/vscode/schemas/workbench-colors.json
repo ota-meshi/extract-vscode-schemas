@@ -3904,7 +3904,7 @@
       ]
     },
     "editorGroupHeader.connectedTabsBackground": {
-      "description": "Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.",
+      "description": "Background color of connected tab strips in editor group and pane headers when the modern UI is enabled.",
       "oneOf": [
         {
           "$ref": "#/$defs/_1"
@@ -8485,6 +8485,17 @@
         }
       ]
     },
+    "panelTitle.connectedTabsBorder": {
+      "description": "Border color of connected panel tabs when the modern UI is enabled.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
     "panelTitle.inactiveForeground": {
       "description": "Title color for the inactive panel. Panels are shown below the editor area and contain views like output and integrated terminal.",
       "oneOf": [
@@ -9719,6 +9730,17 @@
     },
     "sideBarTitle.border": {
       "description": "Side bar title border color on the bottom, separating the title from the views. The side bar is the container for views like explorer and search.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/_1"
+        },
+        {
+          "$ref": "#/$defs/_7"
+        }
+      ]
+    },
+    "sideBarTitle.connectedTabsBorder": {
+      "description": "Border color of connected tabs in the primary and secondary side bars when the modern UI is enabled.",
       "oneOf": [
         {
           "$ref": "#/$defs/_1"

@@ -1704,6 +1704,27 @@
       "scope": 6,
       "restricted": false
     },
+    "editor.dirtyDiff.useDiffPackage": {
+      "type": "boolean",
+      "default": false,
+      "description": "Controls whether Format Modified Lines finds the modified lines with the @vscode/diff package instead of the legacy diff algorithm.",
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": false,
+      "scope": 6,
+      "restricted": false
+    },
     "editor.doubleClickSelectsBlock": {
       "description": "Controls whether double-clicking next to a bracket or quote selects the content inside.",
       "type": "boolean",
@@ -3761,6 +3782,27 @@
         "order": 5
       },
       "defaultDefaultValue": 20000,
+      "scope": 6,
+      "restricted": false
+    },
+    "editor.minimalEdits.useDiffPackage": {
+      "type": "boolean",
+      "default": false,
+      "description": "Controls whether formatting and other edits are reduced to minimal changes with the @vscode/diff package instead of the legacy character diff.",
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "section": {
+        "id": "editor",
+        "title": "Editor",
+        "order": 5
+      },
+      "defaultDefaultValue": false,
       "scope": 6,
       "restricted": false
     },
