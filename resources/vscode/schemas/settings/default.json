@@ -2567,6 +2567,21 @@
       "scope": 5,
       "restricted": false
     },
+    "accessibility.verbosity.chatLevelUp": {
+      "description": "Provide information about how to access the Level Up with Copilot accessibility help menu when it is focused.",
+      "type": "boolean",
+      "default": true,
+      "tags": [
+        "accessibility"
+      ],
+      "section": {
+        "id": "accessibility",
+        "title": "Accessibility"
+      },
+      "defaultDefaultValue": true,
+      "scope": 5,
+      "restricted": false
+    },
     "accessibility.verbosity.chatPetAchievements": {
       "description": "Provide information about how to access chat pet achievements accessibility help when the Achievements modal is focused.",
       "type": "boolean",
@@ -2852,6 +2867,21 @@
       "scope": 5,
       "restricted": false
     },
+    "accessibility.verbosity.mcpServersPanel": {
+      "description": "Provide information about how to access accessibility help when the MCP Servers panel of the Agents window is focused.",
+      "type": "boolean",
+      "default": true,
+      "tags": [
+        "accessibility"
+      ],
+      "section": {
+        "id": "accessibility",
+        "title": "Accessibility"
+      },
+      "defaultDefaultValue": true,
+      "scope": 5,
+      "restricted": false
+    },
     "accessibility.verbosity.multiDiffEditorFileList": {
       "description": "Provide information about how to navigate the changed files list in the multi diff editor when it is focused.",
       "type": "boolean",
@@ -3004,6 +3034,21 @@
     },
     "accessibility.verbosity.sessionCanvas": {
       "description": "Provide information about how to access canvas accessibility help when a canvas is focused.",
+      "type": "boolean",
+      "default": true,
+      "tags": [
+        "accessibility"
+      ],
+      "section": {
+        "id": "accessibility",
+        "title": "Accessibility"
+      },
+      "defaultDefaultValue": true,
+      "scope": 5,
+      "restricted": false
+    },
+    "accessibility.verbosity.sessionDesktop": {
+      "description": "Provide information about how to access the accessibility help of the Desktop editor of a session when it is focused.",
       "type": "boolean",
       "default": true,
       "tags": [
@@ -3498,6 +3543,7 @@
       "agentsWindow": {
         "default": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "breadcrumbs",
         "title": "Breadcrumb Navigation",
@@ -4549,14 +4595,14 @@
       ],
       "markdownDescription": "Allow the sandboxed process to reach hosts on the local network. Windows needs this on when a proxy, host rules, or credential masking is used: it reaches the local listener over host loopback, and a sandboxed command will not launch without it. The local proxy checks destination addresses for direct connections. An upstream proxy resolves its own destinations.",
       "type": "boolean",
-      "default": false,
+      "default": true,
       "restricted": true,
       "section": {
         "id": "terminal",
         "title": "Integrated Terminal",
         "order": 100
       },
-      "defaultDefaultValue": false,
+      "defaultDefaultValue": true,
       "scope": 4
     },
     "chat.agent.sandbox.network.allowNetwork": {
@@ -4951,7 +4997,7 @@
     },
     "chat.agentHost.byokModels.directEndpoints.enabled": {
       "type": "boolean",
-      "markdownDescription": "When enabled, BYOK models that the Copilot agent can call directly are registered with local and remote agent hosts, which then call their endpoints with the provider group's API key, or for an Azure provider without a key, your Microsoft account's sign-in token, instead of sending each request through VS Code. Remote agent hosts only get models whose endpoints they can reach, and relayed connections get none. Models whose settings cannot be applied this way, such as model options or request headers that may carry credentials, keep the current behavior. Requires `#chat.agentHost.byokModels.enabled#`.",
+      "markdownDescription": "When enabled, BYOK models that the Copilot agent can call directly are registered with local and remote agent hosts, which then call their endpoints with the provider group's API key, or for an Azure provider without a key, your Microsoft account's sign-in token, instead of sending each request through VS Code. Remote agent hosts call these endpoints from their own machine, so `localhost` and private network addresses refer to that machine and its network. Over a relayed connection, they only get the models when VS Code can encrypt the keys so that only the agent host can read them. Models whose settings cannot be applied this way, such as model options or request headers that may carry credentials, keep the current behavior. Requires `#chat.agentHost.byokModels.enabled#`.",
       "default": false,
       "scope": 1,
       "tags": [
@@ -4997,20 +5043,18 @@
       "type": "boolean",
       "description": "When enabled, the agent host registers the Claude provider, subject to the Claude SDK being reachable. The agent host process must be restarted for changes to take effect.",
       "default": true,
-      "tags": [
-        "experimental",
-        "advanced"
-      ],
       "policy": {
         "name": "Claude3PIntegration",
         "category": "InteractiveSession",
         "minimumVersion": "1.113",
         "managedSettings": {
           "vscode.temporaryAllowLocalHarness": {
-            "type": "boolean"
+            "type": "boolean",
+            "nativeMdmOnly": true
           },
           "vscode.allowedHarnesses": {
-            "type": "string"
+            "type": "string",
+            "nativeMdmOnly": true
           }
         },
         "localization": {
@@ -5091,10 +5135,12 @@
         "minimumVersion": "1.126",
         "managedSettings": {
           "vscode.temporaryAllowLocalHarness": {
-            "type": "boolean"
+            "type": "boolean",
+            "nativeMdmOnly": true
           },
           "vscode.allowedHarnesses": {
-            "type": "string"
+            "type": "string",
+            "nativeMdmOnly": true
           }
         },
         "localization": {
@@ -5286,13 +5332,19 @@
         "object",
         "null"
       ],
-      "markdownDescription": "Policy helper executable for the local Copilot runtime, with an absolute `path` and optional `args`. Device and server policies take precedence. This advanced setting is omitted from Settings JSON suggestions. Changes restart the Copilot SDK client after active turns and subagents finish. Helper script content changes do not trigger a restart.",
+      "markdownDescription": "Policy helper executable for the local Copilot runtime, with an absolute `path`, optional `args`, and optional `timeoutMs`. The timeout accepts whole milliseconds from 1 through 30000. If omitted, the runtime uses 5000 milliseconds. Device and server policies take precedence. This advanced setting is omitted from Settings JSON suggestions. Changes restart the Copilot SDK client after active turns and subagents finish. Helper script content changes do not trigger a restart.",
       "properties": {
         "args": {
           "$ref": "#/$defs/_279"
         },
         "path": {
           "type": "string"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30000,
+          "description": "Timeout for one helper run in milliseconds. If omitted, the runtime uses 5000 milliseconds."
         }
       },
       "required": [
@@ -5309,6 +5361,41 @@
       "doNotSuggest": true,
       "agentHost": {
         "key": "policyHelper",
+        "scope": "local"
+      },
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": null,
+      "restricted": false
+    },
+    "chat.agentHost.copilot.policyHelperFailureMode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "failClosed",
+        "ignore"
+      ],
+      "enumDescriptions": [
+        "Remove the local environment override.",
+        "Treat helper failures as undetermined policy and engage the runtime's fail-closed protection.",
+        "Report helper failures and resolve policy from the remaining sources."
+      ],
+      "markdownDescription": "Fallback behavior when the local Copilot policy helper fails. Device and server policies take precedence. Null removes the local environment override. Requires a runtime that supports `COPILOT_CLI_POLICY_HELPER_FAILURE_MODE`. The bundled runtime 1.0.114 does not support this override. Changes restart the Copilot SDK client after active turns and subagents finish.",
+      "default": null,
+      "scope": 1,
+      "ignoreSync": true,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "doNotSuggest": true,
+      "agentHost": {
+        "key": "policyHelperFailureMode",
         "scope": "local"
       },
       "section": {
@@ -5636,17 +5723,17 @@
       "scope": 1,
       "restricted": true,
       "tags": [
-        "preview",
-        "advanced",
-        "onExP"
+        "advanced"
       ],
-      "experiment": {
-        "mode": "auto"
-      },
       "policy": {
         "name": "ChatAgentHostGitHubEnvironments",
         "category": "InteractiveSession",
         "minimumVersion": "1.144",
+        "managedSettings": {
+          "remoteControl.mode": {
+            "type": "string"
+          }
+        },
         "localization": {
           "description": {
             "key": "githubEnvironments.enabled.policy",
@@ -5678,6 +5765,29 @@
       },
       "defaultDefaultValue": true,
       "scope": 4,
+      "restricted": false
+    },
+    "chat.agentHost.handoffs.enabled": {
+      "type": "boolean",
+      "description": "Controls whether agents in Agent Host chats can offer handoffs that ask you to choose another agent and a follow-up prompt.",
+      "default": false,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "agentHost": {
+        "key": "handoffsEnabled"
+      },
+      "section": {
+        "id": "chatAgentHostStarter",
+        "title": "Chat Agent Host Starter"
+      },
+      "defaultDefaultValue": false,
       "restricted": false
     },
     "chat.agentHost.mcpSkills.enabled": {
@@ -5997,14 +6107,13 @@
       ],
       "enumDescriptions": [
         "Allow remote connections through a secure Dev Tunnel from VS Code or a browser.",
-        "Register this machine as a GitHub environment for remote agent access (preview). Remote clients receive trusted-owner access to sessions, tools, and workspace resources. Session actions are mirrored to GitHub for catalog and history storage. Conversation content is not end-to-end encrypted."
+        "Register this machine as a GitHub environment for remote agent access. Remote clients receive trusted-owner access to sessions, tools, and workspace resources. Session actions are mirrored to GitHub for catalog and history storage. Conversation content is not end-to-end encrypted."
       ],
       "description": "Choose the connection method used by Allow Remote Connections. Selecting a method in the Remote Connections menu updates this setting and enables sharing. Selecting Off disables sharing without changing the preferred method. Changing this setting directly turns sharing off.",
       "default": "devTunnel",
       "scope": 1,
       "restricted": true,
       "tags": [
-        "preview",
         "advanced"
       ],
       "section": {},
@@ -7007,14 +7116,40 @@
         "onExP"
       ]
     },
+    "chat.automations.githubEnvironments.enabled": {
+      "type": "boolean",
+      "default": false,
+      "scope": 2,
+      "description": "Enables managing automations on computers shared through GitHub Environments when the host advertises compatible Automation support. On a computer that shares its Agent Host, this setting also controls whether clients connected through GitHub Environments may manage automations there. Requires Automations to be enabled. This setting does not grant execution credentials or stop schedules already running on the host when disabled.",
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "agentHost": {
+        "key": "githubEnvironmentAutomationsEnabled",
+        "scope": "local"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
     "chat.automations.runInBackground": {
       "type": "boolean",
       "default": false,
       "scope": 2,
       "tags": [
-        "experimental"
+        "experimental",
+        "onExP"
       ],
-      "description": "Allows scheduled automations to run in the background on supported Agent Hosts, using cached authentication when available. Disabling does not stop connected automations or manual runs.",
+      "description": "Keeps supported Agent Host servers running while scheduled automation work remains, even without a connected client. Disabling restores normal idle shutdown without stopping connected automations or manual runs.",
+      "experiment": {
+        "mode": "auto"
+      },
       "agentHost": {
         "key": "automationsRunInBackground"
       },
@@ -7223,20 +7358,38 @@
       "scope": 4,
       "restricted": false
     },
-    "chat.copilot.adaptivePromptCache.enabled": {
-      "type": "boolean",
-      "description": "When enabled, Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request, and keep the cache warm with small background requests while the session is idle or a tool is running. This avoids rewriting the whole conversation into the cache after a pause, at the cost of those background requests. Applies to new and resumed sessions.",
-      "default": false,
+    "chat.copilot.adaptivePromptCache.variant": {
+      "type": "string",
+      "enum": [
+        "",
+        "off",
+        "ttl_select",
+        "ttl_select_refresh",
+        "ttl_select_refresh_keepalive"
+      ],
+      "markdownEnumDescriptions": [
+        "Use the runtime default.",
+        "Every request uses a 5-minute prompt cache lifetime.",
+        "After a warm-up, a request that follows an expired cache is cached for 1 hour; other requests use 5 minutes.",
+        "As `ttl_select`, with a longer warm-up, and an idle 1-hour cache is refreshed before it expires, for up to four hours.",
+        "As `ttl_select_refresh`, and an idle 5-minute cache is also kept warm every 4.5 minutes, for up to 18 minutes."
+      ],
+      "markdownDescription": "Selects how Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request. A 1-hour lifetime avoids rewriting the whole conversation into the cache after a pause, at a higher cache write price; keeping a cache warm sends background requests while the session is idle. Applies to new and resumed sessions.",
+      "default": "",
+      "experiment": {
+        "mode": "auto"
+      },
       "tags": [
         "experimental",
-        "advanced"
+        "advanced",
+        "onExP"
       ],
       "scope": 1,
       "section": {
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": false,
+      "defaultDefaultValue": "",
       "restricted": false
     },
     "chat.copilot.claudeAdvisor.enabled": {
@@ -7253,6 +7406,65 @@
         "title": "Chat"
       },
       "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.copilot.codeReviewAgent.enabled": {
+      "type": "boolean",
+      "markdownDescription": "When enabled, `/review` in Copilot SDK sessions hands off to the built-in Copilot code review agent, which reviews local changes with several independent reviewers, the way Copilot code review reviews pull requests. Requires preview features to be allowed by your organization. Applies to new and resumed sessions.",
+      "default": false,
+      "tags": [
+        "preview",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "scope": 1,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.copilot.compactionAtRunEnd.enabled": {
+      "type": "boolean",
+      "description": "When enabled, Copilot SDK sessions start a due conversation compaction as soon as the agent finishes its reply, while the prompt cache is still warm, instead of when the next message is sent. Applies to new and resumed sessions.",
+      "default": false,
+      "experiment": {
+        "mode": "auto"
+      },
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "scope": 1,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.copilot.contextManagement.variant": {
+      "type": "string",
+      "description": "Selects an experimental context management variant for Copilot SDK sessions.",
+      "default": "",
+      "experiment": {
+        "mode": "auto"
+      },
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "scope": 1,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": "",
       "restricted": false
     },
     "chat.copilot.exploreAgent.enabled": {
@@ -7273,6 +7485,26 @@
         "title": "Chat"
       },
       "defaultDefaultValue": true,
+      "restricted": false
+    },
+    "chat.copilot.hydraFusion.historyScoring.enabled": {
+      "type": "boolean",
+      "description": "When enabled, Copilot SDK sessions using HydraFusion send the previous user messages with each routing request, so short follow-ups such as \"go ahead\" are scored in the context of the task instead of on their own. Applies to new and resumed sessions.",
+      "default": false,
+      "experiment": {
+        "mode": "auto"
+      },
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "scope": 1,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
       "restricted": false
     },
     "chat.copilot.imageGeneration.enabled": {
@@ -7299,17 +7531,12 @@
         "GPT Image 2.5 Flare"
       ],
       "markdownEnumDescriptions": [
-        "Generate and edit images with **GPT Image 2.5 Flare** when it is available to your account. Prompts and selected images are sent to Flare.\n\n**Preview rates (AI credits per 1 million tokens):**\n- **Text tokens:** 500 input / 0 output\n- **Image tokens:** 800 input / 3,000 output\n\nThese charges are in addition to the conversation model. Rates may change; these are token rates, not per-image prices.",
+        "Generate and edit images with **GPT Image 2.5 Flare** when it is available to your account. Prompts and selected images are sent to Flare.\n\n**Rates (AI credits per 1 million tokens):**\n- **Text tokens:** 500 input / 0 output\n- **Image tokens:** 800 input / 3,000 output\n\nThese charges are in addition to the conversation model. Rates may change; these are token rates, not per-image prices.",
         "Agents cannot generate or edit images."
       ],
       "markdownDescription": "Selects the model Copilot uses to generate and edit images, or turns image generation off. Each model lists its rates. Account access and tool permissions still apply, and choosing **Off** prevents future image tool calls.",
       "default": "gpt-image-2.5-flare",
       "scope": 1,
-      "tags": [
-        "preview",
-        "experimental",
-        "onExP"
-      ],
       "experiment": {
         "mode": "auto"
       },
@@ -7321,17 +7548,16 @@
         "title": "Chat"
       },
       "defaultDefaultValue": "gpt-image-2.5-flare",
-      "restricted": false
+      "restricted": false,
+      "tags": [
+        "onExP"
+      ]
     },
     "chat.copilot.imageGeneration.watermark": {
       "type": "boolean",
       "markdownDescription": "Request a visible \"Made with AI\" label on images generated or edited by Copilot. Applies to new and existing Copilot sessions without enabling image generation. Labels are generated by the image model and are not guaranteed. Turning this off does not remove existing labels from input images.",
       "default": false,
       "scope": 1,
-      "tags": [
-        "preview",
-        "experimental"
-      ],
       "agentHost": {
         "key": "imageGenerationWatermark"
       },
@@ -7341,6 +7567,24 @@
       },
       "defaultDefaultValue": false,
       "restricted": false
+    },
+    "chat.copilot.indexedSearch.enabled": {
+      "type": "boolean",
+      "markdownDescription": "Controls whether local Copilot Agent Host sessions can use indexed search (tgrep) when the agent searches code in large local Git repositories. Indexed search builds an index for each repository clone, which uses disk space and runs background maintenance. When disabled, the agent's searches read files directly with ripgrep instead. Changing this setting restarts the Copilot SDK client after active turns finish.",
+      "default": true,
+      "experiment": {
+        "mode": "auto"
+      },
+      "scope": 1,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": true,
+      "restricted": false,
+      "tags": [
+        "onExP"
+      ]
     },
     "chat.copilot.localModel.enabled": {
       "type": "boolean",
@@ -7476,7 +7720,7 @@
     },
     "chat.copilot.programmaticToolCalling.enabled": {
       "type": "boolean",
-      "markdownDescription": "When enabled, Copilot SDK sessions offer a `run_program` tool that runs a sandboxed JavaScript program to call other tools and return a reduced result, instead of making each call separately, and the system prompt explains when to use it. Tool calls inside a program keep their normal permissions. Replaces model-hosted programmatic tool calling. Applies to new and resumed sessions.",
+      "markdownDescription": "Let Copilot write and run a short, sandboxed program to chain multiple tool calls and return only the final result, reducing round trips and context noise. Every tool call still follows your normal permissions. Applies to new and resumed sessions.",
       "default": false,
       "tags": [
         "experimental",
@@ -7965,7 +8209,7 @@
     "chat.defaultModel": {
       "type": "string",
       "default": "",
-      "markdownDescription": "The default model for new chat conversations. Use \"auto\" to let Copilot pick a model, a model family name (such as \"opus\" or \"gemini\") to use the latest available model in that family, or a full model id. An organization-managed default takes precedence over your saved preference. You can still switch the model within a conversation; each new conversation starts at the effective default.",
+      "markdownDescription": "The default model for new chat conversations. Use \"auto\" to let Copilot pick a model, a model family name (such as \"opus\" or \"gemini\") to use the latest available model in that family, or a full model id. An organization-managed default takes precedence over your saved preference, unless your organization lets your saved preference apply first. You can still switch the model within a conversation; each new conversation starts at the effective default.",
       "experiment": {
         "mode": "auto"
       },
@@ -7978,6 +8222,9 @@
             "type": "string"
           },
           "model": {
+            "type": "string"
+          },
+          "modelDefaultMode": {
             "type": "string"
           }
         },
@@ -8113,6 +8360,18 @@
         "title": "Chat"
       },
       "defaultDefaultValue": true,
+      "scope": 4,
+      "restricted": false
+    },
+    "chat.editing.reviewInDiffEditor": {
+      "type": "boolean",
+      "markdownDescription": "Controls whether files changed by chat open in a diff editor instead of a regular editor that shows the changes inline. Applies when opening a file from the working set above the chat input or when navigating between changed files. The diff editor follows `#diffEditor.renderSideBySide#`.",
+      "default": false,
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": false,
       "scope": 4,
       "restricted": false
     },
@@ -8324,6 +8583,24 @@
       },
       "defaultDefaultValue": false,
       "scope": 4,
+      "restricted": false
+    },
+    "chat.experimental.agentFeedback.enabled": {
+      "type": "boolean",
+      "default": false,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "description": "Controls whether you can add feedback for the agent to the files that the chat shown in an editor window changed, as you can in the Agents window.",
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
       "restricted": false
     },
     "chat.experimental.collectInstructionsInExtension": {
@@ -9026,6 +9303,25 @@
       },
       "scope": 4
     },
+    "chat.levelUp.enabled": {
+      "type": "boolean",
+      "default": false,
+      "scope": 1,
+      "description": "Controls whether Level Up with Copilot, a guide to techniques for working with agents, replaces the Copilot walkthrough on the Welcome page and shows in the Copilot status dashboard.",
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "section": {
+        "id": "chatSidebar"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
     "chat.math.enabled": {
       "type": "boolean",
       "description": "Enable math rendering in chat responses using KaTeX.",
@@ -9391,6 +9687,98 @@
       },
       "defaultDefaultValue": "",
       "scope": 4,
+      "restricted": false
+    },
+    "chat.nextActionPrediction.enabled": {
+      "type": "boolean",
+      "default": false,
+      "disallowConfigurationDefault": true,
+      "description": "Suggest the next message or a correction in Copilot agent sessions. Suggestions can draw on your other chats. When enabled, also shares with the Copilot runtime the unsent drafts of participating Copilot chats and, from other agents' chats in the same agent host updated in the last 7 days, their titles, repositories and branches and their first and last three exchanges: your messages and the agent's final replies.",
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "agentHost": {
+        "key": "nextActionPredictionEnabled"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.nextActionPrediction.harness.answerQuestions": {
+      "type": "boolean",
+      "markdownDescription": "In autopilot, let Next Action Prediction answer the agent's questions with the reply it predicts for you, instead of telling the agent you are away. Copilot sessions in the agent host only.",
+      "default": false,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "agentHost": {
+        "key": "nextActionPredictionHarnessAnswerQuestions"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.nextActionPrediction.harness.applySteers": {
+      "type": "boolean",
+      "markdownDescription": "In autopilot, let Next Action Prediction send its suggested corrections to the running agent itself. Copilot sessions in the agent host only.",
+      "default": false,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "agentHost": {
+        "key": "nextActionPredictionHarnessApplySteers"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
+    "chat.nextActionPrediction.notifications.enabled": {
+      "type": "boolean",
+      "markdownDescription": "Call you from outside VS Code (window attention and an OS notification) when Next Action Prediction suggests a course correction while a session works. Follows `#chat.notifyWindowOnConfirmation#`.",
+      "default": true,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": true,
+      "restricted": false
+    },
+    "chat.nextActionPrediction.workiq.enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include your Teams chats, meetings, mail and documents through Work IQ.",
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced"
+      ],
+      "agentHost": {
+        "key": "nextActionPredictionWorkIq"
+      },
+      "section": {
+        "id": "chat"
+      },
+      "defaultDefaultValue": false,
       "restricted": false
     },
     "chat.notifyWindowOnConfirmation": {
@@ -9965,6 +10353,25 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
+    "chat.remoteConnections.offerDevTunnel": {
+      "type": "boolean",
+      "default": true,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "description": "Controls whether the Agents window's Remote Connections menu and the Remote Environments editor offer Dev Tunnel as a connection method when GitHub Environments can be chosen. When off, they show a switch that shares this computer as a GitHub environment, and turning it off also stops a Dev Tunnel that shares this computer.",
+      "section": {
+        "id": "chatSidebar",
+        "title": "Chat"
+      },
+      "defaultDefaultValue": true,
+      "restricted": false
+    },
     "chat.remoteConnections.showConnectedDevices": {
       "type": "boolean",
       "default": false,
@@ -10138,7 +10545,8 @@
       },
       "agentHost": {
         "key": "sessionSyncEnabled",
-        "scope": "local"
+        "scope": "local",
+        "derivedKeys": {}
       },
       "policy": {
         "name": "CopilotSessionSync",
@@ -11734,7 +12142,7 @@
         "Show the editor window and the Agents window side by side, above the Agents window button."
       ],
       "description": "Controls which graphic explains the Agents window on the Welcome page. Graphics are only shown when signed in.",
-      "default": "windowComparison",
+      "default": "banner",
       "tags": [
         "experimental",
         "onExP"
@@ -11746,7 +12154,7 @@
         "id": "chatSidebar",
         "title": "Chat"
       },
-      "defaultDefaultValue": "windowComparison",
+      "defaultDefaultValue": "banner",
       "scope": 4,
       "restricted": false
     },
@@ -13382,7 +13790,7 @@
       "description": "Options used when debugging open links clicked from inside the JavaScript Debug Terminal. Can be set to \"off\" to disable this behavior, or \"always\" to enable debugging in all terminals.",
       "oneOf": [
         {
-          "$ref": "#/$defs/_346"
+          "$ref": "#/$defs/_347"
         },
         {
           "type": "object",
@@ -13435,7 +13843,7 @@
               "$ref": "#/$defs/_332"
             },
             "enabled": {
-              "$ref": "#/$defs/_346"
+              "$ref": "#/$defs/_347"
             },
             "enableDWARF": {
               "$ref": "#/$defs/_336"
@@ -13569,7 +13977,7 @@
                     "attachSimplePort": {
                       "oneOf": [
                         {
-                          "$ref": "#/$defs/_348"
+                          "$ref": "#/$defs/_349"
                         },
                         {
                           "type": "integer"
@@ -13580,6 +13988,9 @@
                     },
                     "autoAttachChildProcesses": {
                       "$ref": "#/$defs/_340"
+                    },
+                    "autoAttachSmartPattern": {
+                      "$ref": "#/$defs/_341"
                     },
                     "cascadeTerminateToConfigurations": {
                       "$ref": "#/$defs/_335"
@@ -13620,10 +14031,10 @@
                       "$ref": "#/$defs/_336"
                     },
                     "env": {
-                      "$ref": "#/$defs/_341"
+                      "$ref": "#/$defs/_342"
                     },
                     "envFile": {
-                      "$ref": "#/$defs/_342"
+                      "$ref": "#/$defs/_343"
                     },
                     "experimentalNetworking": {
                       "type": "string",
@@ -13649,7 +14060,7 @@
                       "$ref": "#/$defs/_338"
                     },
                     "nodeVersionHint": {
-                      "$ref": "#/$defs/_344"
+                      "$ref": "#/$defs/_345"
                     },
                     "outFiles": {
                       "$ref": "#/$defs/_320"
@@ -13680,7 +14091,7 @@
                       "$ref": "#/$defs/_319"
                     },
                     "restart": {
-                      "$ref": "#/$defs/_347"
+                      "$ref": "#/$defs/_348"
                     },
                     "runtimeArgs": {
                       "type": "array",
@@ -13702,7 +14113,7 @@
                       "default": "node"
                     },
                     "runtimeSourcemapPausePatterns": {
-                      "$ref": "#/$defs/_343"
+                      "$ref": "#/$defs/_344"
                     },
                     "runtimeVersion": {
                       "type": "string",
@@ -13757,11 +14168,14 @@
                     "autoAttachChildProcesses": {
                       "$ref": "#/$defs/_340"
                     },
+                    "autoAttachSmartPattern": {
+                      "$ref": "#/$defs/_341"
+                    },
                     "cascadeTerminateToConfigurations": {
                       "$ref": "#/$defs/_335"
                     },
                     "command": {
-                      "$ref": "#/$defs/_345"
+                      "$ref": "#/$defs/_346"
                     },
                     "customDescriptionGenerator": {
                       "$ref": "#/$defs/_333"
@@ -13779,16 +14193,16 @@
                       "$ref": "#/$defs/_336"
                     },
                     "env": {
-                      "$ref": "#/$defs/_341"
+                      "$ref": "#/$defs/_342"
                     },
                     "envFile": {
-                      "$ref": "#/$defs/_342"
+                      "$ref": "#/$defs/_343"
                     },
                     "localRoot": {
                       "$ref": "#/$defs/_338"
                     },
                     "nodeVersionHint": {
-                      "$ref": "#/$defs/_344"
+                      "$ref": "#/$defs/_345"
                     },
                     "outFiles": {
                       "$ref": "#/$defs/_320"
@@ -13806,7 +14220,7 @@
                       "$ref": "#/$defs/_319"
                     },
                     "runtimeSourcemapPausePatterns": {
-                      "$ref": "#/$defs/_343"
+                      "$ref": "#/$defs/_344"
                     },
                     "showAsyncStacks": {
                       "$ref": "#/$defs/_322"
@@ -13994,6 +14408,9 @@
         "autoAttachChildProcesses": {
           "$ref": "#/$defs/_340"
         },
+        "autoAttachSmartPattern": {
+          "$ref": "#/$defs/_341"
+        },
         "cascadeTerminateToConfigurations": {
           "$ref": "#/$defs/_335"
         },
@@ -14018,16 +14435,16 @@
           "$ref": "#/$defs/_336"
         },
         "env": {
-          "$ref": "#/$defs/_341"
+          "$ref": "#/$defs/_342"
         },
         "envFile": {
-          "$ref": "#/$defs/_342"
+          "$ref": "#/$defs/_343"
         },
         "localRoot": {
           "$ref": "#/$defs/_338"
         },
         "nodeVersionHint": {
-          "$ref": "#/$defs/_344"
+          "$ref": "#/$defs/_345"
         },
         "outFiles": {
           "$ref": "#/$defs/_320"
@@ -14043,7 +14460,7 @@
           "default": 9229,
           "oneOf": [
             {
-              "$ref": "#/$defs/_348"
+              "$ref": "#/$defs/_349"
             },
             {
               "type": "integer"
@@ -14069,10 +14486,10 @@
           "$ref": "#/$defs/_319"
         },
         "restart": {
-          "$ref": "#/$defs/_347"
+          "$ref": "#/$defs/_348"
         },
         "runtimeSourcemapPausePatterns": {
-          "$ref": "#/$defs/_343"
+          "$ref": "#/$defs/_344"
         },
         "showAsyncStacks": {
           "$ref": "#/$defs/_322"
@@ -14171,11 +14588,14 @@
         "autoAttachChildProcesses": {
           "$ref": "#/$defs/_340"
         },
+        "autoAttachSmartPattern": {
+          "$ref": "#/$defs/_341"
+        },
         "cascadeTerminateToConfigurations": {
           "$ref": "#/$defs/_335"
         },
         "command": {
-          "$ref": "#/$defs/_345"
+          "$ref": "#/$defs/_346"
         },
         "customDescriptionGenerator": {
           "$ref": "#/$defs/_333"
@@ -14193,16 +14613,16 @@
           "$ref": "#/$defs/_336"
         },
         "env": {
-          "$ref": "#/$defs/_341"
+          "$ref": "#/$defs/_342"
         },
         "envFile": {
-          "$ref": "#/$defs/_342"
+          "$ref": "#/$defs/_343"
         },
         "localRoot": {
           "$ref": "#/$defs/_338"
         },
         "nodeVersionHint": {
-          "$ref": "#/$defs/_344"
+          "$ref": "#/$defs/_345"
         },
         "outFiles": {
           "$ref": "#/$defs/_320"
@@ -14220,7 +14640,7 @@
           "$ref": "#/$defs/_319"
         },
         "runtimeSourcemapPausePatterns": {
-          "$ref": "#/$defs/_343"
+          "$ref": "#/$defs/_344"
         },
         "showAsyncStacks": {
           "$ref": "#/$defs/_322"
@@ -14652,7 +15072,7 @@
         "advanced-wasm",
         "legacy"
       ],
-      "default": "advanced",
+      "default": "advanced-wasm",
       "markdownEnumDescriptions": [
         "Uses the advanced diffing algorithm.",
         "Uses the advanced diffing algorithm from the external `@vscode/diff` package (pure JavaScript).",
@@ -14667,7 +15087,7 @@
         "title": "Editor",
         "order": 5
       },
-      "defaultDefaultValue": "advanced",
+      "defaultDefaultValue": "advanced-wasm",
       "scope": 6,
       "restricted": false,
       "tags": [
@@ -22759,7 +23179,7 @@
       "restricted": false
     },
     "javascript.autoClosingTags": {
-      "$ref": "#/$defs/_381"
+      "$ref": "#/$defs/_382"
     },
     "javascript.format.enable": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.enabled instead.",
@@ -22784,88 +23204,88 @@
       "restricted": false
     },
     "javascript.format.indentSwitchCase": {
-      "$ref": "#/$defs/_379"
+      "$ref": "#/$defs/_380"
     },
     "javascript.format.insertSpaceAfterCommaDelimiter": {
-      "$ref": "#/$defs/_363"
-    },
-    "javascript.format.insertSpaceAfterConstructor": {
       "$ref": "#/$defs/_364"
     },
-    "javascript.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
-      "$ref": "#/$defs/_368"
-    },
-    "javascript.format.insertSpaceAfterKeywordsInControlFlowStatements": {
-      "$ref": "#/$defs/_367"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
-      "$ref": "#/$defs/_373"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
-      "$ref": "#/$defs/_375"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
-      "$ref": "#/$defs/_372"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
-      "$ref": "#/$defs/_371"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
-      "$ref": "#/$defs/_370"
-    },
-    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
-      "$ref": "#/$defs/_374"
-    },
-    "javascript.format.insertSpaceAfterSemicolonInForStatements": {
+    "javascript.format.insertSpaceAfterConstructor": {
       "$ref": "#/$defs/_365"
     },
-    "javascript.format.insertSpaceBeforeAndAfterBinaryOperators": {
-      "$ref": "#/$defs/_366"
-    },
-    "javascript.format.insertSpaceBeforeFunctionParenthesis": {
+    "javascript.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
       "$ref": "#/$defs/_369"
     },
-    "javascript.format.placeOpenBraceOnNewLineForControlBlocks": {
-      "$ref": "#/$defs/_377"
+    "javascript.format.insertSpaceAfterKeywordsInControlFlowStatements": {
+      "$ref": "#/$defs/_368"
     },
-    "javascript.format.placeOpenBraceOnNewLineForFunctions": {
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
+      "$ref": "#/$defs/_374"
+    },
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
       "$ref": "#/$defs/_376"
     },
-    "javascript.format.semicolons": {
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
+      "$ref": "#/$defs/_373"
+    },
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
+      "$ref": "#/$defs/_372"
+    },
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
+      "$ref": "#/$defs/_371"
+    },
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
+      "$ref": "#/$defs/_375"
+    },
+    "javascript.format.insertSpaceAfterSemicolonInForStatements": {
+      "$ref": "#/$defs/_366"
+    },
+    "javascript.format.insertSpaceBeforeAndAfterBinaryOperators": {
+      "$ref": "#/$defs/_367"
+    },
+    "javascript.format.insertSpaceBeforeFunctionParenthesis": {
+      "$ref": "#/$defs/_370"
+    },
+    "javascript.format.placeOpenBraceOnNewLineForControlBlocks": {
       "$ref": "#/$defs/_378"
     },
+    "javascript.format.placeOpenBraceOnNewLineForFunctions": {
+      "$ref": "#/$defs/_377"
+    },
+    "javascript.format.semicolons": {
+      "$ref": "#/$defs/_379"
+    },
     "javascript.inlayHints.functionLikeReturnTypes.enabled": {
-      "$ref": "#/$defs/_401"
+      "$ref": "#/$defs/_402"
     },
     "javascript.inlayHints.parameterNames.enabled": {
-      "$ref": "#/$defs/_395"
-    },
-    "javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
       "$ref": "#/$defs/_396"
     },
-    "javascript.inlayHints.parameterTypes.enabled": {
+    "javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
       "$ref": "#/$defs/_397"
     },
-    "javascript.inlayHints.propertyDeclarationTypes.enabled": {
-      "$ref": "#/$defs/_400"
-    },
-    "javascript.inlayHints.variableTypes.enabled": {
+    "javascript.inlayHints.parameterTypes.enabled": {
       "$ref": "#/$defs/_398"
     },
-    "javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName": {
+    "javascript.inlayHints.propertyDeclarationTypes.enabled": {
+      "$ref": "#/$defs/_401"
+    },
+    "javascript.inlayHints.variableTypes.enabled": {
       "$ref": "#/$defs/_399"
     },
-    "javascript.preferences.autoImportFileExcludePatterns": {
-      "$ref": "#/$defs/_352"
+    "javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName": {
+      "$ref": "#/$defs/_400"
     },
-    "javascript.preferences.autoImportSpecifierExcludeRegexes": {
+    "javascript.preferences.autoImportFileExcludePatterns": {
       "$ref": "#/$defs/_353"
     },
+    "javascript.preferences.autoImportSpecifierExcludeRegexes": {
+      "$ref": "#/$defs/_354"
+    },
     "javascript.preferences.importModuleSpecifier": {
-      "$ref": "#/$defs/_350"
+      "$ref": "#/$defs/_351"
     },
     "javascript.preferences.importModuleSpecifierEnding": {
-      "$ref": "#/$defs/_351"
+      "$ref": "#/$defs/_352"
     },
     "javascript.preferences.jsxAttributeCompletionStyle": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.jsxAttributeCompletionStyle instead.",
@@ -22906,25 +23326,25 @@
       "markdownDeprecationMessage": "This setting is deprecated. Use `#js/ts.preferences.organizeImports#` instead.",
       "properties": {
         "accentCollation": {
-          "$ref": "#/$defs/_361"
-        },
-        "caseFirst": {
           "$ref": "#/$defs/_362"
         },
+        "caseFirst": {
+          "$ref": "#/$defs/_363"
+        },
         "caseSensitivity": {
-          "$ref": "#/$defs/_356"
-        },
-        "locale": {
-          "$ref": "#/$defs/_359"
-        },
-        "numericCollation": {
-          "$ref": "#/$defs/_360"
-        },
-        "typeOrder": {
           "$ref": "#/$defs/_357"
         },
-        "unicodeCollation": {
+        "locale": {
+          "$ref": "#/$defs/_360"
+        },
+        "numericCollation": {
+          "$ref": "#/$defs/_361"
+        },
+        "typeOrder": {
           "$ref": "#/$defs/_358"
+        },
+        "unicodeCollation": {
+          "$ref": "#/$defs/_359"
         }
       },
       "scope": 4,
@@ -22944,46 +23364,46 @@
       "restricted": false
     },
     "javascript.preferences.quoteStyle": {
-      "$ref": "#/$defs/_349"
+      "$ref": "#/$defs/_350"
     },
     "javascript.preferences.renameMatchingJsxTags": {
-      "$ref": "#/$defs/_355"
+      "$ref": "#/$defs/_356"
     },
     "javascript.preferences.useAliasesForRenames": {
-      "$ref": "#/$defs/_354"
+      "$ref": "#/$defs/_355"
     },
     "javascript.preferGoToSourceDefinition": {
-      "$ref": "#/$defs/_382"
+      "$ref": "#/$defs/_383"
     },
     "javascript.referencesCodeLens.enabled": {
-      "$ref": "#/$defs/_393"
-    },
-    "javascript.referencesCodeLens.showOnAllFunctions": {
       "$ref": "#/$defs/_394"
     },
+    "javascript.referencesCodeLens.showOnAllFunctions": {
+      "$ref": "#/$defs/_395"
+    },
     "javascript.suggest.autoImports": {
-      "$ref": "#/$defs/_385"
-    },
-    "javascript.suggest.classMemberSnippets.enabled": {
-      "$ref": "#/$defs/_392"
-    },
-    "javascript.suggest.completeFunctionCalls": {
       "$ref": "#/$defs/_386"
     },
+    "javascript.suggest.classMemberSnippets.enabled": {
+      "$ref": "#/$defs/_393"
+    },
+    "javascript.suggest.completeFunctionCalls": {
+      "$ref": "#/$defs/_387"
+    },
     "javascript.suggest.completeJSDocs": {
-      "$ref": "#/$defs/_388"
+      "$ref": "#/$defs/_389"
     },
     "javascript.suggest.enabled": {
-      "$ref": "#/$defs/_384"
+      "$ref": "#/$defs/_385"
     },
     "javascript.suggest.includeAutomaticOptionalChainCompletions": {
-      "$ref": "#/$defs/_390"
-    },
-    "javascript.suggest.includeCompletionsForImportStatements": {
       "$ref": "#/$defs/_391"
     },
+    "javascript.suggest.includeCompletionsForImportStatements": {
+      "$ref": "#/$defs/_392"
+    },
     "javascript.suggest.jsdoc.generateReturns": {
-      "$ref": "#/$defs/_389"
+      "$ref": "#/$defs/_390"
     },
     "javascript.suggest.names": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.names instead.",
@@ -23008,7 +23428,7 @@
       "restricted": false
     },
     "javascript.suggest.paths": {
-      "$ref": "#/$defs/_387"
+      "$ref": "#/$defs/_388"
     },
     "javascript.suggestionActions.enabled": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggestionActions.enabled instead.",
@@ -23033,10 +23453,10 @@
       "restricted": false
     },
     "javascript.updateImportsOnFileMove.enabled": {
-      "$ref": "#/$defs/_380"
+      "$ref": "#/$defs/_381"
     },
     "javascript.updateImportsOnPaste.enabled": {
-      "$ref": "#/$defs/_383"
+      "$ref": "#/$defs/_384"
     },
     "javascript.validate.enable": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.validate.enabled instead.",
@@ -24286,25 +24706,25 @@
       "markdownDescription": "Advanced preferences that control how imports are ordered.",
       "properties": {
         "accentCollation": {
-          "$ref": "#/$defs/_361"
-        },
-        "caseFirst": {
           "$ref": "#/$defs/_362"
         },
+        "caseFirst": {
+          "$ref": "#/$defs/_363"
+        },
         "caseSensitivity": {
-          "$ref": "#/$defs/_356"
-        },
-        "locale": {
-          "$ref": "#/$defs/_359"
-        },
-        "numericCollation": {
-          "$ref": "#/$defs/_360"
-        },
-        "typeOrder": {
           "$ref": "#/$defs/_357"
         },
-        "unicodeCollation": {
+        "locale": {
+          "$ref": "#/$defs/_360"
+        },
+        "numericCollation": {
+          "$ref": "#/$defs/_361"
+        },
+        "typeOrder": {
           "$ref": "#/$defs/_358"
+        },
+        "unicodeCollation": {
+          "$ref": "#/$defs/_359"
         }
       },
       "keywords": [
@@ -25163,7 +25583,7 @@
     "js/ts.tsserver.pluginPaths": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/_404"
+        "$ref": "#/$defs/_405"
       },
       "default": [],
       "description": "Additional paths to discover TypeScript Language Service plugins.",
@@ -25248,10 +25668,10 @@
       "default": "vscode",
       "oneOf": [
         {
-          "$ref": "#/$defs/_402"
+          "$ref": "#/$defs/_403"
         },
         {
-          "$ref": "#/$defs/_403"
+          "$ref": "#/$defs/_404"
         }
       ],
       "keywords": [
@@ -26763,6 +27183,30 @@
       "defaultDefaultValue": "vscode",
       "restricted": false
     },
+    "markdown-mermaid.interactiveEditing.enabled": {
+      "order": 8,
+      "type": "boolean",
+      "default": false,
+      "tags": [
+        "experimental"
+      ],
+      "description": "Enable interactive visual editing for Mermaid flowchart diagrams in the Markdown editor.",
+      "scope": 4,
+      "section": {
+        "id": "vscode.mermaid-markdown-features",
+        "title": "Mermaid",
+        "extensionInfo": {
+          "id": "vscode.mermaid-markdown-features",
+          "displayName": "Mermaid Markdown Features"
+        }
+      },
+      "source": {
+        "id": "vscode.mermaid-markdown-features",
+        "displayName": "Mermaid Markdown Features"
+      },
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
     "markdown-mermaid.languages": {
       "order": 2,
       "type": "array",
@@ -26826,6 +27270,7 @@
       "restricted": false
     },
     "markdown-mermaid.maxHeight": {
+      "order": 7,
       "type": "string",
       "default": "",
       "markdownDescription": "Maximum height for diagrams. Must be a CSS value with units such as `80vh` or `400px`. Leave empty to try to automatically size diagrams based on their content. In the Markdown editor, a pixel value only limits the initial height of a diagram: it can still be resized beyond it.",
@@ -27185,6 +27630,27 @@
         "displayName": "Markdown Language Features"
       },
       "defaultDefaultValue": "read",
+      "restricted": false
+    },
+    "markdown.editor.insertActions.enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Controls whether the rich Markdown editor shows a gutter insert menu on empty lines, available using the + button or Alt+Insert.",
+      "scope": 5,
+      "section": {
+        "id": "vscode.markdown-language-features",
+        "title": "Language Features",
+        "order": 20,
+        "extensionInfo": {
+          "id": "vscode.markdown-language-features",
+          "displayName": "Markdown Language Features"
+        }
+      },
+      "source": {
+        "id": "vscode.markdown-language-features",
+        "displayName": "Markdown Language Features"
+      },
+      "defaultDefaultValue": true,
       "restricted": false
     },
     "markdown.editor.pasteUrlAsFormattedLink.enabled": {
@@ -28264,7 +28730,7 @@
         "advanced-wasm",
         "legacy"
       ],
-      "default": "advanced",
+      "default": "advanced-wasm",
       "markdownEnumDescriptions": [
         "Uses the advanced diffing algorithm.",
         "Uses the advanced diffing algorithm from the external `@vscode/diff` package (pure JavaScript).",
@@ -28272,7 +28738,7 @@
         "Uses the legacy diffing algorithm."
       ],
       "section": {},
-      "defaultDefaultValue": "advanced",
+      "defaultDefaultValue": "advanced-wasm",
       "scope": 4,
       "restricted": false
     },
@@ -34005,6 +34471,23 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
+    "sessions.sessionDesktop.enabled": {
+      "type": "boolean",
+      "default": false,
+      "scope": 1,
+      "tags": [
+        "experimental",
+        "advanced",
+        "onExP"
+      ],
+      "experiment": {
+        "mode": "auto"
+      },
+      "markdownDescription": "Show Desktop for sessions that support desktop preview. You can also interact with the desktop if the session supports it. Cloud sandboxes require `#chat.agentHost.cloudSandbox.portForwarding.enabled#`.",
+      "section": {},
+      "defaultDefaultValue": false,
+      "restricted": false
+    },
     "settingsSync.ignoredExtensions": {
       "type": "array",
       "markdownDescription": "List of extensions to be ignored while synchronizing. The identifier of an extension is always `${publisher}.${name}`. For example: `vscode.csharp`.",
@@ -35124,6 +35607,7 @@
         "default": "view",
         "readOnly": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "terminal",
         "title": "Integrated Terminal",
@@ -39392,7 +39876,7 @@
       "restricted": false
     },
     "typescript.autoClosingTags": {
-      "$ref": "#/$defs/_381"
+      "$ref": "#/$defs/_382"
     },
     "typescript.check.npmIsInstalled": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.tsserver.checkNpmIsInstalled instead.",
@@ -39512,40 +39996,40 @@
       "restricted": false
     },
     "typescript.format.indentSwitchCase": {
-      "$ref": "#/$defs/_379"
+      "$ref": "#/$defs/_380"
     },
     "typescript.format.insertSpaceAfterCommaDelimiter": {
-      "$ref": "#/$defs/_363"
-    },
-    "typescript.format.insertSpaceAfterConstructor": {
       "$ref": "#/$defs/_364"
     },
+    "typescript.format.insertSpaceAfterConstructor": {
+      "$ref": "#/$defs/_365"
+    },
     "typescript.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
-      "$ref": "#/$defs/_368"
+      "$ref": "#/$defs/_369"
     },
     "typescript.format.insertSpaceAfterKeywordsInControlFlowStatements": {
-      "$ref": "#/$defs/_367"
+      "$ref": "#/$defs/_368"
     },
     "typescript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
-      "$ref": "#/$defs/_373"
-    },
-    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
-      "$ref": "#/$defs/_375"
-    },
-    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
-      "$ref": "#/$defs/_372"
-    },
-    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
-      "$ref": "#/$defs/_371"
-    },
-    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
-      "$ref": "#/$defs/_370"
-    },
-    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
       "$ref": "#/$defs/_374"
     },
+    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
+      "$ref": "#/$defs/_376"
+    },
+    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
+      "$ref": "#/$defs/_373"
+    },
+    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
+      "$ref": "#/$defs/_372"
+    },
+    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
+      "$ref": "#/$defs/_371"
+    },
+    "typescript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
+      "$ref": "#/$defs/_375"
+    },
     "typescript.format.insertSpaceAfterSemicolonInForStatements": {
-      "$ref": "#/$defs/_365"
+      "$ref": "#/$defs/_366"
     },
     "typescript.format.insertSpaceAfterTypeAssertion": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterTypeAssertion instead.",
@@ -39570,19 +40054,19 @@
       "restricted": false
     },
     "typescript.format.insertSpaceBeforeAndAfterBinaryOperators": {
-      "$ref": "#/$defs/_366"
+      "$ref": "#/$defs/_367"
     },
     "typescript.format.insertSpaceBeforeFunctionParenthesis": {
-      "$ref": "#/$defs/_369"
+      "$ref": "#/$defs/_370"
     },
     "typescript.format.placeOpenBraceOnNewLineForControlBlocks": {
-      "$ref": "#/$defs/_377"
+      "$ref": "#/$defs/_378"
     },
     "typescript.format.placeOpenBraceOnNewLineForFunctions": {
-      "$ref": "#/$defs/_376"
+      "$ref": "#/$defs/_377"
     },
     "typescript.format.semicolons": {
-      "$ref": "#/$defs/_378"
+      "$ref": "#/$defs/_379"
     },
     "typescript.implementationsCodeLens.enabled": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.implementationsCodeLens.enabled instead.",
@@ -39673,25 +40157,25 @@
       "restricted": false
     },
     "typescript.inlayHints.functionLikeReturnTypes.enabled": {
-      "$ref": "#/$defs/_401"
+      "$ref": "#/$defs/_402"
     },
     "typescript.inlayHints.parameterNames.enabled": {
-      "$ref": "#/$defs/_395"
-    },
-    "typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
       "$ref": "#/$defs/_396"
     },
-    "typescript.inlayHints.parameterTypes.enabled": {
+    "typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
       "$ref": "#/$defs/_397"
     },
-    "typescript.inlayHints.propertyDeclarationTypes.enabled": {
-      "$ref": "#/$defs/_400"
-    },
-    "typescript.inlayHints.variableTypes.enabled": {
+    "typescript.inlayHints.parameterTypes.enabled": {
       "$ref": "#/$defs/_398"
     },
-    "typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName": {
+    "typescript.inlayHints.propertyDeclarationTypes.enabled": {
+      "$ref": "#/$defs/_401"
+    },
+    "typescript.inlayHints.variableTypes.enabled": {
       "$ref": "#/$defs/_399"
+    },
+    "typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName": {
+      "$ref": "#/$defs/_400"
     },
     "typescript.locale": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.locale instead.",
@@ -39764,16 +40248,16 @@
       "restricted": false
     },
     "typescript.preferences.autoImportFileExcludePatterns": {
-      "$ref": "#/$defs/_352"
-    },
-    "typescript.preferences.autoImportSpecifierExcludeRegexes": {
       "$ref": "#/$defs/_353"
     },
+    "typescript.preferences.autoImportSpecifierExcludeRegexes": {
+      "$ref": "#/$defs/_354"
+    },
     "typescript.preferences.importModuleSpecifier": {
-      "$ref": "#/$defs/_350"
+      "$ref": "#/$defs/_351"
     },
     "typescript.preferences.importModuleSpecifierEnding": {
-      "$ref": "#/$defs/_351"
+      "$ref": "#/$defs/_352"
     },
     "typescript.preferences.includePackageJsonAutoImports": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.includePackageJsonAutoImports instead.",
@@ -39846,10 +40330,10 @@
       "markdownDeprecationMessage": "This setting is deprecated. Use `#js/ts.preferences.organizeImports#` instead.",
       "properties": {
         "accentCollation": {
-          "$ref": "#/$defs/_361"
+          "$ref": "#/$defs/_362"
         },
         "caseFirst": {
-          "$ref": "#/$defs/_362"
+          "$ref": "#/$defs/_363"
         },
         "caseSensitivity": {
           "type": "string",
@@ -39867,16 +40351,16 @@
           "default": "auto"
         },
         "locale": {
-          "$ref": "#/$defs/_359"
-        },
-        "numericCollation": {
           "$ref": "#/$defs/_360"
         },
+        "numericCollation": {
+          "$ref": "#/$defs/_361"
+        },
         "typeOrder": {
-          "$ref": "#/$defs/_357"
+          "$ref": "#/$defs/_358"
         },
         "unicodeCollation": {
-          "$ref": "#/$defs/_358"
+          "$ref": "#/$defs/_359"
         }
       },
       "scope": 4,
@@ -39918,22 +40402,22 @@
       "restricted": false
     },
     "typescript.preferences.quoteStyle": {
-      "$ref": "#/$defs/_349"
+      "$ref": "#/$defs/_350"
     },
     "typescript.preferences.renameMatchingJsxTags": {
-      "$ref": "#/$defs/_355"
+      "$ref": "#/$defs/_356"
     },
     "typescript.preferences.useAliasesForRenames": {
-      "$ref": "#/$defs/_354"
+      "$ref": "#/$defs/_355"
     },
     "typescript.preferGoToSourceDefinition": {
-      "$ref": "#/$defs/_382"
+      "$ref": "#/$defs/_383"
     },
     "typescript.referencesCodeLens.enabled": {
-      "$ref": "#/$defs/_393"
+      "$ref": "#/$defs/_394"
     },
     "typescript.referencesCodeLens.showOnAllFunctions": {
-      "$ref": "#/$defs/_394"
+      "$ref": "#/$defs/_395"
     },
     "typescript.reportStyleChecksAsWarnings": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.reportStyleChecksAsWarnings instead.",
@@ -39958,28 +40442,28 @@
       "restricted": false
     },
     "typescript.suggest.autoImports": {
-      "$ref": "#/$defs/_385"
-    },
-    "typescript.suggest.classMemberSnippets.enabled": {
-      "$ref": "#/$defs/_392"
-    },
-    "typescript.suggest.completeFunctionCalls": {
       "$ref": "#/$defs/_386"
     },
+    "typescript.suggest.classMemberSnippets.enabled": {
+      "$ref": "#/$defs/_393"
+    },
+    "typescript.suggest.completeFunctionCalls": {
+      "$ref": "#/$defs/_387"
+    },
     "typescript.suggest.completeJSDocs": {
-      "$ref": "#/$defs/_388"
+      "$ref": "#/$defs/_389"
     },
     "typescript.suggest.enabled": {
-      "$ref": "#/$defs/_384"
+      "$ref": "#/$defs/_385"
     },
     "typescript.suggest.includeAutomaticOptionalChainCompletions": {
-      "$ref": "#/$defs/_390"
-    },
-    "typescript.suggest.includeCompletionsForImportStatements": {
       "$ref": "#/$defs/_391"
     },
+    "typescript.suggest.includeCompletionsForImportStatements": {
+      "$ref": "#/$defs/_392"
+    },
     "typescript.suggest.jsdoc.generateReturns": {
-      "$ref": "#/$defs/_389"
+      "$ref": "#/$defs/_390"
     },
     "typescript.suggest.objectLiteralMethodSnippets.enabled": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.objectLiteralMethodSnippets.enabled instead.",
@@ -40004,7 +40488,7 @@
       "restricted": false
     },
     "typescript.suggest.paths": {
-      "$ref": "#/$defs/_387"
+      "$ref": "#/$defs/_388"
     },
     "typescript.suggestionActions.enabled": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggestionActions.enabled instead.",
@@ -40208,7 +40692,7 @@
       "deprecationMessage": "This setting is deprecated. Use js/ts.tsserver.pluginPaths instead.",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/_404"
+        "$ref": "#/$defs/_405"
       },
       "default": [],
       "description": "Additional paths to discover TypeScript Language Service plugins.",
@@ -40269,10 +40753,10 @@
       "markdownDeprecationMessage": "This setting is deprecated. Use `#js/ts.tsserver.watchOptions#` instead.",
       "oneOf": [
         {
-          "$ref": "#/$defs/_402"
+          "$ref": "#/$defs/_403"
         },
         {
-          "$ref": "#/$defs/_403"
+          "$ref": "#/$defs/_404"
         }
       ],
       "section": {
@@ -40357,10 +40841,10 @@
       "restricted": false
     },
     "typescript.updateImportsOnFileMove.enabled": {
-      "$ref": "#/$defs/_380"
+      "$ref": "#/$defs/_381"
     },
     "typescript.updateImportsOnPaste.enabled": {
-      "$ref": "#/$defs/_383"
+      "$ref": "#/$defs/_384"
     },
     "typescript.validate.enable": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.validate.enabled instead.",
@@ -40786,6 +41270,7 @@
       "default": "auto",
       "scope": 1,
       "markdownDescription": "Adjust when the custom title bar should be shown. The custom title bar can be hidden when in full screen mode with `windowed`. The custom title bar can only be hidden in non full screen mode with `never` when `#window.titleBarStyle#` is set to `native`.",
+      "layoutOverridable": true,
       "section": {
         "id": "window",
         "title": "Window",
@@ -40823,6 +41308,7 @@
       ],
       "default": "default",
       "markdownDescription": "Controls the spacing density of the workbench layout. Applies in the Agents window and when `#workbench.experimental.modernUI#` is enabled in the editor window.",
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -41265,6 +41751,7 @@
         "default": "default",
         "readOnly": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -41304,38 +41791,13 @@
       "experiment": {
         "mode": "auto"
       },
-      "description": "Controls whether context menus of session groups and terminals offer an Appearance item that changes the color and the icon together, in place of their separate color and icon pickers.",
+      "description": "Controls whether session groups and terminals use combined color and icon customization controls, in place of their separate color and icon pickers.",
       "section": {
         "id": "workbench",
         "title": "Workbench",
         "order": 7
       },
       "defaultDefaultValue": false,
-      "scope": 4,
-      "restricted": false
-    },
-    "workbench.appearanceCustomization.layout": {
-      "type": "string",
-      "enum": [
-        "combined",
-        "separate"
-      ],
-      "enumDescriptions": [
-        "Context menus offer one Appearance item that changes the color and the icon.",
-        "Context menus offer separate Change Color and Change Icon items."
-      ],
-      "default": "combined",
-      "tags": [
-        "experimental",
-        "advanced"
-      ],
-      "description": "Controls how context menus of session groups and terminals offer changing the color and icon.",
-      "section": {
-        "id": "workbench",
-        "title": "Workbench",
-        "order": 7
-      },
-      "defaultDefaultValue": "combined",
       "scope": 4,
       "restricted": false
     },
@@ -41655,7 +42117,7 @@
     },
     "workbench.browser.userAgent": {
       "type": "string",
-      "default": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+      "default": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.151.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
       "markdownDescription": "The user agent used by the Integrated Browser. Device emulation overrides this value.",
       "scope": 4,
       "section": {
@@ -41663,7 +42125,7 @@
         "title": "Workbench",
         "order": 7
       },
-      "defaultDefaultValue": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+      "defaultDefaultValue": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.151.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
       "restricted": false
     },
     "workbench.cloudChanges.autoResume": {
@@ -41985,7 +42447,7 @@
       "markdownDescription": "Configure [glob patterns](https://aka.ms/vscode-glob-patterns) to editors for diff views (for example `\"*.md\": \"vscode.markdown.preview.editor\"`). These override `workbench.editorAssociations` for diffs.",
       "patternProperties": {
         ".*": {
-          "$ref": "#/$defs/_405"
+          "$ref": "#/$defs/_406"
         }
       },
       "agentsWindow": {
@@ -42099,6 +42561,11 @@
           "default": false,
           "description": "Video Preview"
         },
+        "workbench.editor.agentSessions.desktop": {
+          "type": "boolean",
+          "default": false,
+          "description": "Desktop"
+        },
         "workbench.editor.browser": {
           "type": "boolean",
           "default": false,
@@ -42152,6 +42619,7 @@
         "vscode.markdown.editor": false,
         "vscode.pdfPreview": false,
         "vscode.videoPreview": false,
+        "workbench.editor.agentSessions.desktop": false,
         "workbench.editor.browser": false,
         "workbench.editor.chatDebug": false,
         "workbench.editor.chatSession": false,
@@ -42183,6 +42651,7 @@
         "vscode.markdown.editor": false,
         "vscode.pdfPreview": false,
         "vscode.videoPreview": false,
+        "workbench.editor.agentSessions.desktop": false,
         "workbench.editor.browser": false,
         "workbench.editor.chatDebug": false,
         "workbench.editor.chatSession": false,
@@ -42401,6 +42870,7 @@
         "default": "default",
         "readOnly": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -42775,6 +43245,19 @@
       "scope": 4,
       "restricted": false
     },
+    "workbench.editor.openLinksInModalOnMiddleClick": {
+      "type": "boolean",
+      "description": "Controls whether middle-clicking a link in chat or the Markdown editor opens the target in a modal editor overlay.",
+      "default": false,
+      "section": {
+        "id": "workbench",
+        "title": "Workbench",
+        "order": 7
+      },
+      "defaultDefaultValue": false,
+      "scope": 4,
+      "restricted": false
+    },
     "workbench.editor.openPositioning": {
       "type": "string",
       "enum": [
@@ -42994,6 +43477,7 @@
       ],
       "description": "Controls whether opened editors should show as individual tabs, one single large tab or if the title area should not be shown.",
       "default": "multiple",
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -43131,7 +43615,7 @@
       ],
       "default": "fit",
       "enumDescriptions": [
-        "Always keep tabs large enough to show the full editor label.",
+        "Size tabs to fit their editor labels, up to a maximum width of 400 pixels.",
         "Make all tabs the same size, while allowing them to get smaller when the available space is not enough to show all tabs at once.",
         "Allow tabs to get smaller when the available space is not enough to show all tabs at once."
       ],
@@ -43285,7 +43769,7 @@
       "markdownDescription": "Configure [glob patterns](https://aka.ms/vscode-glob-patterns) to editors (for example `\"*.hex\": \"hexEditor.hexedit\"`). These have precedence over the default behavior.",
       "patternProperties": {
         ".*": {
-          "$ref": "#/$defs/_405"
+          "$ref": "#/$defs/_406"
         }
       },
       "agentsWindow": {
@@ -43913,7 +44397,7 @@
       "tags": [
         "experimental"
       ],
-      "description": "Controls whether the layout of a window can be saved as a named layout, and whether a window can switch between named layouts. A named layout contains the arrangement of the side bars, the panel and the editor groups, and the views pinned to them. Changes made while a named layout is active are saved into that layout.",
+      "markdownDescription": "Controls whether the layout of a window can be saved as a named layout, and whether a window can switch between named layouts. A named layout contains the arrangement of the side bars, the panel and the editor groups, the views pinned to them, and the layout settings that it changes, such as whether editors show tabs. Changes made while a named layout is active are saved into that layout. While enabled, the layout control in the title bar is a single button with a menu of the layouts, in place of what `#workbench.layoutControl.type#` configures.",
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -44767,6 +45251,7 @@
         "default": "left",
         "readOnly": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -44840,6 +45325,7 @@
         "default": false,
         "readOnly": true
       },
+      "layoutOverridable": true,
       "section": {
         "id": "workbench",
         "title": "Workbench",
@@ -47926,7 +48412,7 @@
                   "type": "boolean"
                 },
                 {
-                  "$ref": "#/$defs/_406"
+                  "$ref": "#/$defs/_407"
                 }
               ],
               "default": "off",
@@ -47938,7 +48424,7 @@
                   "type": "boolean"
                 },
                 {
-                  "$ref": "#/$defs/_406"
+                  "$ref": "#/$defs/_407"
                 }
               ],
               "default": "off",
@@ -47950,7 +48436,7 @@
                   "type": "boolean"
                 },
                 {
-                  "$ref": "#/$defs/_406"
+                  "$ref": "#/$defs/_407"
                 }
               ],
               "default": "offWhenInlineCompletions",
@@ -48132,7 +48618,7 @@
       "items": {
         "anyOf": [
           {
-            "$ref": "#/$defs/_407"
+            "$ref": "#/$defs/_408"
           },
           {
             "type": [
@@ -48140,7 +48626,7 @@
             ],
             "properties": {
               "column": {
-                "$ref": "#/$defs/_407"
+                "$ref": "#/$defs/_408"
               },
               "color": {
                 "type": "string",
@@ -52014,7 +52500,7 @@
           ],
           "properties": {
             "onAttach": {
-              "$ref": "#/$defs/_408"
+              "$ref": "#/$defs/_409"
             }
           }
         },
@@ -52025,7 +52511,7 @@
           ],
           "properties": {
             "onceBreakpointResolved": {
-              "$ref": "#/$defs/_408"
+              "$ref": "#/$defs/_409"
             }
           }
         }
@@ -52180,10 +52666,18 @@
     },
     "_340": {
       "type": "boolean",
-      "description": "Attach debugger to new child processes automatically.",
+      "description": "Attach debugger to new child processes and worker threads automatically.",
       "default": true
     },
     "_341": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "markdownDescription": "Glob patterns of the scripts to debug when `autoAttachChildProcesses` is on, like the `debug.javascript.autoAttachSmartPattern` setting. They are matched against the script of each Node.js process the debugger would attach to, including the launched program, so tools such as `npm` or `yarn` can be skipped. `$KNOWN_TOOLS$` is replaced with a list of names of common test and code runners. If empty, every process is debugged.",
+      "default": []
+    },
+    "_342": {
       "type": "object",
       "additionalProperties": {
         "type": [
@@ -52197,12 +52691,12 @@
         "setup"
       ]
     },
-    "_342": {
+    "_343": {
       "type": "string",
       "description": "Absolute path to a file containing environment variable definitions.",
       "default": "${workspaceFolder}/.env"
     },
-    "_343": {
+    "_344": {
       "type": "array",
       "items": {
         "type": "string"
@@ -52210,13 +52704,13 @@
       "markdownDescription": "A list of patterns at which to manually insert entrypoint breakpoints. This can be useful to give the debugger an opportunity to set breakpoints when using sourcemaps that don't exist or can't be detected before launch, such as [with the Serverless framework](https://github.com/microsoft/vscode-js-debug/issues/492).",
       "default": []
     },
-    "_344": {
+    "_345": {
       "type": "number",
       "minimum": 8,
       "description": "Allows you to explicitly specify the Node version that's running, which can be used to disable or enable certain behaviors in cases where the automatic version detection does not work.",
       "default": 12
     },
-    "_345": {
+    "_346": {
       "type": [
         "string",
         "null"
@@ -52227,7 +52721,7 @@
         "setup"
       ]
     },
-    "_346": {
+    "_347": {
       "type": "string",
       "enum": [
         "on",
@@ -52235,7 +52729,7 @@
         "always"
       ]
     },
-    "_347": {
+    "_348": {
       "description": "Try to reconnect to the program if we lose connection. If set to `true`, we'll try once a second, forever. You can customize the interval and maximum number of attempts by specifying the `delay` and `maxAttempts` in an object instead.",
       "default": true,
       "oneOf": [
@@ -52259,11 +52753,11 @@
         }
       ]
     },
-    "_348": {
+    "_349": {
       "type": "string",
       "pattern": "^\\${.*}$"
     },
-    "_349": {
+    "_350": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.quoteStyle instead.",
       "type": "string",
       "enum": [
@@ -52295,7 +52789,7 @@
       "defaultDefaultValue": "auto",
       "restricted": false
     },
-    "_350": {
+    "_351": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.importModuleSpecifier instead.",
       "type": "string",
       "enum": [
@@ -52329,7 +52823,7 @@
       "defaultDefaultValue": "shortest",
       "restricted": false
     },
-    "_351": {
+    "_352": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.importModuleSpecifierEnding instead.",
       "type": "string",
       "enum": [
@@ -52369,7 +52863,7 @@
       "defaultDefaultValue": "auto",
       "restricted": false
     },
-    "_352": {
+    "_353": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.autoImportFileExcludePatterns instead.",
       "type": "array",
       "items": {
@@ -52393,7 +52887,7 @@
       "default": [],
       "restricted": false
     },
-    "_353": {
+    "_354": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.autoImportSpecifierExcludeRegexes instead.",
       "type": "array",
       "items": {
@@ -52417,7 +52911,7 @@
       "default": [],
       "restricted": false
     },
-    "_354": {
+    "_355": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.useAliasesForRenames instead.",
       "type": "boolean",
       "default": true,
@@ -52439,7 +52933,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_355": {
+    "_356": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferences.renameMatchingJsxTags instead.",
       "type": "boolean",
       "default": true,
@@ -52461,7 +52955,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_356": {
+    "_357": {
       "type": "string",
       "markdownDescription": "Specifies how imports should be sorted with regards to case-sensitivity. If `auto` or unspecified, we will detect the case-sensitivity per file",
       "enum": [
@@ -52476,7 +52970,7 @@
       ],
       "default": "auto"
     },
-    "_357": {
+    "_358": {
       "type": "string",
       "markdownDescription": "Specify how type-only named imports should be sorted.",
       "enum": [
@@ -52493,7 +52987,7 @@
         "Type only named imports are sorted to the beginning of the import list. E.g. `import { type A, type Y, B, Z } from 'module';`"
       ]
     },
-    "_358": {
+    "_359": {
       "type": "string",
       "markdownDescription": "Specify whether to sort imports using Unicode or Ordinal collation.",
       "enum": [
@@ -52506,19 +53000,19 @@
       ],
       "default": "ordinal"
     },
-    "_359": {
+    "_360": {
       "type": "string",
       "markdownDescription": "Requires `organizeImports.unicodeCollation: 'unicode'`. Overrides the locale used for collation. Specify `auto` to use the UI locale."
     },
-    "_360": {
+    "_361": {
       "type": "boolean",
       "markdownDescription": "Requires `organizeImports.unicodeCollation: 'unicode'`. Sort numeric strings by integer value."
     },
-    "_361": {
+    "_362": {
       "type": "boolean",
       "markdownDescription": "Requires `organizeImports.unicodeCollation: 'unicode'`. Compare characters with diacritical marks as unequal to base character."
     },
-    "_362": {
+    "_363": {
       "type": "string",
       "markdownDescription": "Requires `organizeImports.unicodeCollation: 'unicode'`, and `organizeImports.caseSensitivity` is not `caseInsensitive`. Indicates whether upper-case will sort before lower-case.",
       "enum": [
@@ -52533,7 +53027,7 @@
       ],
       "default": "default"
     },
-    "_363": {
+    "_364": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterCommaDelimiter instead.",
       "type": "boolean",
       "default": true,
@@ -52555,7 +53049,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_364": {
+    "_365": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterConstructor instead.",
       "type": "boolean",
       "default": false,
@@ -52577,7 +53071,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_365": {
+    "_366": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterSemicolonInForStatements instead.",
       "type": "boolean",
       "default": true,
@@ -52599,7 +53093,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_366": {
+    "_367": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceBeforeAndAfterBinaryOperators instead.",
       "type": "boolean",
       "default": true,
@@ -52621,7 +53115,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_367": {
+    "_368": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements instead.",
       "type": "boolean",
       "default": true,
@@ -52643,7 +53137,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_368": {
+    "_369": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions instead.",
       "type": "boolean",
       "default": true,
@@ -52665,7 +53159,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_369": {
+    "_370": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceBeforeFunctionParenthesis instead.",
       "type": "boolean",
       "default": false,
@@ -52687,7 +53181,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_370": {
+    "_371": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis instead.",
       "type": "boolean",
       "default": false,
@@ -52709,7 +53203,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_371": {
+    "_372": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets instead.",
       "type": "boolean",
       "default": false,
@@ -52731,7 +53225,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_372": {
+    "_373": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces instead.",
       "type": "boolean",
       "default": true,
@@ -52753,7 +53247,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_373": {
+    "_374": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces instead.",
       "type": "boolean",
       "default": true,
@@ -52775,7 +53269,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_374": {
+    "_375": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces instead.",
       "type": "boolean",
       "default": false,
@@ -52797,7 +53291,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_375": {
+    "_376": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces instead.",
       "type": "boolean",
       "default": false,
@@ -52819,7 +53313,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_376": {
+    "_377": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.placeOpenBraceOnNewLineForFunctions instead.",
       "type": "boolean",
       "default": false,
@@ -52841,7 +53335,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_377": {
+    "_378": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.placeOpenBraceOnNewLineForControlBlocks instead.",
       "type": "boolean",
       "default": false,
@@ -52863,7 +53357,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_378": {
+    "_379": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.semicolons instead.",
       "type": "string",
       "default": "ignore",
@@ -52895,7 +53389,7 @@
       "defaultDefaultValue": "ignore",
       "restricted": false
     },
-    "_379": {
+    "_380": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.format.indentSwitchCase instead.",
       "type": "boolean",
       "default": true,
@@ -52917,7 +53411,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_380": {
+    "_381": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.updateImportsOnFileMove.enabled instead.",
       "type": "string",
       "enum": [
@@ -52949,7 +53443,7 @@
       "defaultDefaultValue": "prompt",
       "restricted": false
     },
-    "_381": {
+    "_382": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.autoClosingTags.enabled instead.",
       "type": "boolean",
       "default": true,
@@ -52971,7 +53465,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_382": {
+    "_383": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.preferGoToSourceDefinition instead.",
       "type": "boolean",
       "default": false,
@@ -52993,7 +53487,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_383": {
+    "_384": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.updateImportsOnPaste.enabled instead.",
       "scope": 4,
       "type": "boolean",
@@ -53015,7 +53509,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_384": {
+    "_385": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.enabled instead.",
       "type": "boolean",
       "default": true,
@@ -53037,7 +53531,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_385": {
+    "_386": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.autoImports instead.",
       "type": "boolean",
       "default": true,
@@ -53059,7 +53553,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_386": {
+    "_387": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.completeFunctionCalls instead.",
       "type": "boolean",
       "default": false,
@@ -53081,7 +53575,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_387": {
+    "_388": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.paths instead.",
       "type": "boolean",
       "default": true,
@@ -53103,7 +53597,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_388": {
+    "_389": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.jsdoc.enabled instead.",
       "type": "boolean",
       "default": true,
@@ -53125,7 +53619,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_389": {
+    "_390": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.jsdoc.generateReturns instead.",
       "type": "boolean",
       "default": true,
@@ -53147,7 +53641,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_390": {
+    "_391": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.includeAutomaticOptionalChainCompletions instead.",
       "type": "boolean",
       "default": true,
@@ -53169,7 +53663,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_391": {
+    "_392": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.includeCompletionsForImportStatements instead.",
       "type": "boolean",
       "default": true,
@@ -53191,7 +53685,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_392": {
+    "_393": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.suggest.classMemberSnippets.enabled instead.",
       "type": "boolean",
       "default": true,
@@ -53213,7 +53707,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_393": {
+    "_394": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.referencesCodeLens.enabled instead.",
       "type": "boolean",
       "default": false,
@@ -53235,7 +53729,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_394": {
+    "_395": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.referencesCodeLens.showOnAllFunctions instead.",
       "type": "boolean",
       "default": false,
@@ -53257,7 +53751,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_395": {
+    "_396": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.parameterNames.enabled instead.",
       "type": "string",
       "enum": [
@@ -53289,7 +53783,7 @@
       "defaultDefaultValue": "none",
       "restricted": false
     },
-    "_396": {
+    "_397": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.parameterNames.suppressWhenArgumentMatchesName instead.",
       "type": "boolean",
       "default": true,
@@ -53311,7 +53805,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_397": {
+    "_398": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.parameterTypes.enabled instead.",
       "type": "boolean",
       "default": false,
@@ -53333,7 +53827,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_398": {
+    "_399": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.variableTypes.enabled instead.",
       "type": "boolean",
       "default": false,
@@ -53355,7 +53849,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_399": {
+    "_400": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.variableTypes.suppressWhenTypeMatchesName instead.",
       "type": "boolean",
       "default": true,
@@ -53377,7 +53871,7 @@
       "defaultDefaultValue": true,
       "restricted": false
     },
-    "_400": {
+    "_401": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.propertyDeclarationTypes.enabled instead.",
       "type": "boolean",
       "default": false,
@@ -53399,7 +53893,7 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_401": {
+    "_402": {
       "deprecationMessage": "This setting is deprecated. Use js/ts.inlayHints.functionLikeReturnTypes.enabled instead.",
       "type": "boolean",
       "default": false,
@@ -53421,12 +53915,12 @@
       "defaultDefaultValue": false,
       "restricted": false
     },
-    "_402": {
+    "_403": {
       "type": "string",
       "const": "vscode",
       "description": "Use VS Code's file watchers instead of TypeScript's. Requires using TypeScript 5.4+ in the workspace."
     },
-    "_403": {
+    "_404": {
       "type": "object",
       "properties": {
         "watchFile": {
@@ -53487,11 +53981,11 @@
         }
       }
     },
-    "_404": {
+    "_405": {
       "type": "string",
       "description": "Either an absolute or relative path. Relative path will be resolved against workspace folder(s)."
     },
-    "_405": {
+    "_406": {
       "type": "string",
       "enum": [
         "default",
@@ -53513,7 +54007,7 @@
         "vscode.pdfPreview"
       ]
     },
-    "_406": {
+    "_407": {
       "type": "string",
       "enum": [
         "on",
@@ -53528,11 +54022,11 @@
         "Quick suggestions are disabled when inline completions are showing"
       ]
     },
-    "_407": {
+    "_408": {
       "type": "number",
       "description": "Number of monospace characters at which this editor ruler will render."
     },
-    "_408": {
+    "_409": {
       "type": "number",
       "default": 32
     }

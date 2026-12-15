@@ -133,6 +133,7 @@
         "chat.internal.fix",
         "chat.internal.review",
         "chat.models.action.clearSearchResults",
+        "chat.nextActionPrediction.openSettings",
         "chat.openFileSnapshot",
         "chat.openFileUpdatedBySnapshot",
         "chat.pet.blobby",
@@ -1107,6 +1108,7 @@
         "markdown.editor.joinLines",
         "markdown.editor.moveLinesDown",
         "markdown.editor.moveLinesUp",
+        "markdown.editor.openInsertMenu",
         "markdown.editor.outdent",
         "markdown.editor.redo",
         "markdown.editor.rename",
@@ -1123,6 +1125,10 @@
         "markdown.editor.table.insertColumnRight",
         "markdown.editor.table.insertRowAbove",
         "markdown.editor.table.insertRowBelow",
+        "markdown.editor.toggleBold",
+        "markdown.editor.toggleInlineCode",
+        "markdown.editor.toggleItalic",
+        "markdown.editor.toggleLink",
         "markdown.editor.toggleLocked",
         "markdown.editor.toggleTabFocus",
         "markdown.editor.triggerSuggest",
@@ -1389,7 +1395,6 @@
         "pdfPreview.findPrevious",
         "pdfPreview.goToPage",
         "pdfPreview.goToSection",
-        "pdfPreview.saveAs",
         "pdfPreview.selectZoom",
         "pdfPreview.zoomIn",
         "pdfPreview.zoomOut",
@@ -1573,7 +1578,6 @@
         "selectPrevSuggestion",
         "sessions.chat.disableSessionStorageCleanupSuggestions",
         "sessions.chat.manageAgentSessionWorktrees",
-        "sessions.drafts.open",
         "sessions.groups.edit",
         "sessions.groups.new",
         "sessions.inbox.editPriorities",
@@ -1583,6 +1587,7 @@
         "sessions.ports.copyAddress",
         "sessions.ports.forward",
         "sessions.ports.openInBrowser",
+        "sessions.ports.openSandboxDesktop",
         "sessions.ports.refresh",
         "sessions.ports.stopForwarding",
         "sessions.shareThisComputerAsGitHubEnvironment",
@@ -1877,7 +1882,6 @@
         "workbench.action.browser.zoomOut",
         "workbench.action.chat.acceptElicitation",
         "workbench.action.chat.acceptTool",
-        "workbench.action.chat.addDecisionToModelRoute",
         "workbench.action.chat.addDynamicVariable",
         "workbench.action.chat.addPluginMarketplace",
         "workbench.action.chat.addToChatAction",
@@ -1941,11 +1945,15 @@
         "workbench.action.chat.disableRemoteByokNotification",
         "workbench.action.chat.disableTips",
         "workbench.action.chat.discardCompareEdits",
+        "workbench.action.chat.discardSuggestedRequest",
+        "workbench.action.chat.discardSuggestedRequestWithReason",
+        "workbench.action.chat.dismissSuggestedRequest",
         "workbench.action.chat.dismissTip",
         "workbench.action.chat.dismissTipToolbar",
         "workbench.action.chat.editDecisionModelRouter",
         "workbench.action.chat.editPendingRequest",
         "workbench.action.chat.editRequests",
+        "workbench.action.chat.editSuggestedRequest",
         "workbench.action.chat.editToolApproval",
         "workbench.action.chat.executeHandoff",
         "workbench.action.chat.export",
@@ -2048,6 +2056,7 @@
         "workbench.action.chat.openInlineAttachment",
         "workbench.action.chat.openInNewWindow",
         "workbench.action.chat.openInSidebar",
+        "workbench.action.chat.openLevelUp",
         "workbench.action.chat.openLinkWith",
         "workbench.action.chat.openModelFeedbackSurvey",
         "workbench.action.chat.openModelPicker",
@@ -2084,6 +2093,7 @@
         "workbench.action.chat.previousUserPrompt",
         "workbench.action.chat.profileAgentHost",
         "workbench.action.chat.queueMessage",
+        "workbench.action.chat.queueSuggestedRequest",
         "workbench.action.chat.quickVoiceChat",
         "workbench.action.chat.readChatResponseAloud",
         "workbench.action.chat.redoEdit",
@@ -2117,6 +2127,7 @@
         "workbench.action.chat.sendToNewChat",
         "workbench.action.chat.setAgentSessionsOrientationSideBySide",
         "workbench.action.chat.setAgentSessionsOrientationStacked",
+        "workbench.action.chat.showAgentsWindowEntryPoint",
         "workbench.action.chat.showChatIn.chatArea",
         "workbench.action.chat.showChatIn.chatPanel",
         "workbench.action.chat.showChatIn.editorArea",
@@ -2134,6 +2145,7 @@
         "workbench.action.chat.startParameterizedPrompt",
         "workbench.action.chat.startVoiceChat",
         "workbench.action.chat.steerWithMessage",
+        "workbench.action.chat.steerWithSuggestedRequest",
         "workbench.action.chat.stopAgentHostProfile",
         "workbench.action.chat.stopListening",
         "workbench.action.chat.stopListeningAndSubmit",
@@ -2143,6 +2155,7 @@
         "workbench.action.chat.submitWithoutDispatching",
         "workbench.action.chat.switchToNextModel",
         "workbench.action.chat.switchToNextPinnedModel",
+        "workbench.action.chat.takeSuggestedRequestIntoInput",
         "workbench.action.chat.toggle",
         "workbench.action.chat.toggleAgentHostNewWorktree",
         "workbench.action.chat.toggleAgentMode",
@@ -2161,6 +2174,7 @@
         "workbench.action.chat.triggerSetupForceSignIn",
         "workbench.action.chat.triggerSetupFromAccounts",
         "workbench.action.chat.triggerSetupSupportAnonymousAction",
+        "workbench.action.chat.tuneDecisionModelRouter",
         "workbench.action.chat.turnOnComputerUse",
         "workbench.action.chat.undoEdit",
         "workbench.action.chat.undoEdits",
@@ -2716,6 +2730,7 @@
         "workbench.action.switchFolderLocation",
         "workbench.action.switchLayout",
         "workbench.action.switchToDefaultLayout",
+        "workbench.action.switchToLayout.default",
         "workbench.action.switchToMainWindow",
         "workbench.action.switchWindow",
         "workbench.action.syncAccountPolicy",
@@ -3283,6 +3298,8 @@
         "workbench.statusBar.focusLast",
         "workbench.statusBar.focusNext",
         "workbench.statusBar.focusPrevious",
+        "workbench.testing.action.addTestResultToChat",
+        "workbench.testing.action.fixTestFailureInChat",
         "workbench.trust.configure",
         "workbench.trust.manage",
         "workbench.userData.actions.cancelTurnOn",
@@ -3569,6 +3586,7 @@
         "",
         "",
         "Clear Models Search Results",
+        "Open Settings",
         "Open File Snapshot",
         "Open File",
         "Customize Blobby",
@@ -4576,6 +4594,11 @@
         "",
         "",
         "",
+        "",
+        "",
+        "",
+        "",
+        "",
         "Reset All Menus",
         "Accept All Both",
         "Accept All Current",
@@ -4828,7 +4851,6 @@
         "",
         "",
         "",
-        "",
         "Print Emitter Profiles",
         "Print Service Cycles",
         "Print Service Traces",
@@ -5009,7 +5031,6 @@
         "",
         "Disable Session Storage Cleanup Suggestions",
         "Open Worktree Cleanup",
-        "",
         "Edit Group...",
         "New Group...",
         "Edit Inbox Priorities...",
@@ -5019,6 +5040,7 @@
         "Copy Forwarded Address",
         "Forward a Port...",
         "Open in Browser",
+        "",
         "Refresh",
         "Stop Forwarding Port",
         "Share This Computer as a GitHub Environment",
@@ -5314,7 +5336,6 @@
         "Accept Request",
         "Accept",
         "",
-        "",
         "Add Plugin Marketplace",
         "Add File to Chat",
         "",
@@ -5377,11 +5398,15 @@
         "",
         "Disable tips",
         "Discard Edits",
+        "Discard",
+        "Discard With Reason...",
+        "Discard Suggested Draft",
         "Dismiss this tip",
         "Dismiss tip",
         "",
         "Edit",
         "Edit Request",
+        "Edit",
         "Edit/manage the tool approval and confirmation preferences for AI chat agents.",
         "Execute Handoff",
         "Export Chat...",
@@ -5484,6 +5509,7 @@
         "Open Inline Attachment",
         "Move Chat into New Window",
         "Move Chat into Side Bar",
+        "Opens a guide to techniques for working with agents, from beginner to advanced.",
         "Open With...",
         "Give Feedback",
         "Open Model Picker",
@@ -5520,6 +5546,7 @@
         "Previous User Prompt",
         "Profile Local Agent Host Process",
         "Add to Queue",
+        "Queue",
         "Quick Voice Chat",
         "Read Aloud",
         "Redo Last Edit",
@@ -5553,6 +5580,7 @@
         "Send to New Chat",
         "Side by Side",
         "Stacked",
+        "Show Where to Open the Agents Window",
         "Show Chat in Chat Area",
         "Show Chat in Chat Panel",
         "Show Chat in Editor Area",
@@ -5570,6 +5598,7 @@
         "",
         "Start Voice Chat",
         "Steer with Message",
+        "Steer Now",
         "Stop Local Agent Host Profile",
         "Stop Listening",
         "Stop Listening and Submit",
@@ -5579,6 +5608,7 @@
         "Send",
         "Switch to Next Model",
         "Switch to Next Pinned Model",
+        "Edit Suggested Draft",
         "Toggle Chat",
         "New Worktree",
         "Switch to Next Agent",
@@ -5597,6 +5627,7 @@
         "Sign in to use GitHub Copilot",
         "Sign in to use GitHub Copilot...",
         "Use AI Features with Copilot for free...",
+        "",
         "Turn On Computer Use",
         "Undo Last Edit",
         "Undo Requests",
@@ -6090,7 +6121,7 @@
         "Reveal User Data Folder",
         "Revert and Close Editor",
         "Save Output As...",
-        "Saves the changes of the active layout. They are also saved when the window switches to another layout or closes.",
+        "Saves the changes of the active layout right away. They are also saved periodically, and when the window switches to another layout or closes.",
         "Save Workspace As...",
         "Toggle Query Details",
         "File Icon Theme",
@@ -6152,6 +6183,7 @@
         "Switch Folder Location...",
         "Switch Layout...",
         "Switch to Default Layout",
+        "",
         "Switch to Main Window",
         "Switch Window...",
         "Sync Account Policy",
@@ -6719,6 +6751,8 @@
         "",
         "",
         "",
+        "Add to Chat",
+        "Fix Test Failure",
         "Configure Workspace Trust Settings",
         "Manage Workspace Trust",
         "Cancel",
@@ -6888,7 +6922,7 @@
             "$ref": "#/$defs/_4"
           },
           "then": {
-            "$ref": "#/$defs/_23"
+            "$ref": "#/$defs/_5"
           }
         },
         {
@@ -6896,7 +6930,27 @@
             "$ref": "#/$defs/_4"
           },
           "then": {
-            "$ref": "#/$defs/_5"
+            "properties": {
+              "args": {
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "refactor.surround"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
           }
         },
         {
@@ -6940,7 +6994,7 @@
             "$ref": "#/$defs/_7"
           },
           "then": {
-            "$ref": "#/$defs/_23"
+            "$ref": "#/$defs/_5"
           }
         },
         {
@@ -6948,7 +7002,28 @@
             "$ref": "#/$defs/_7"
           },
           "then": {
-            "$ref": "#/$defs/_5"
+            "properties": {
+              "args": {
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "quickfix",
+                          "refactor.surround"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
           }
         },
         {
@@ -6965,7 +7040,7 @@
                     ],
                     "properties": {
                       "kind": {
-                        "$ref": "#/$defs/_24"
+                        "$ref": "#/$defs/_23"
                       }
                     }
                   },
@@ -6977,7 +7052,7 @@
                       "preferences": {
                         "type": "array",
                         "items": {
-                          "$ref": "#/$defs/_24"
+                          "$ref": "#/$defs/_23"
                         }
                       }
                     }
@@ -10489,6 +10564,7 @@
             "-chat.internal.fix",
             "-chat.internal.review",
             "-chat.models.action.clearSearchResults",
+            "-chat.nextActionPrediction.openSettings",
             "-chat.openFileSnapshot",
             "-chat.openFileUpdatedBySnapshot",
             "-chat.pet.blobby",
@@ -11463,6 +11539,7 @@
             "-markdown.editor.joinLines",
             "-markdown.editor.moveLinesDown",
             "-markdown.editor.moveLinesUp",
+            "-markdown.editor.openInsertMenu",
             "-markdown.editor.outdent",
             "-markdown.editor.redo",
             "-markdown.editor.rename",
@@ -11479,6 +11556,10 @@
             "-markdown.editor.table.insertColumnRight",
             "-markdown.editor.table.insertRowAbove",
             "-markdown.editor.table.insertRowBelow",
+            "-markdown.editor.toggleBold",
+            "-markdown.editor.toggleInlineCode",
+            "-markdown.editor.toggleItalic",
+            "-markdown.editor.toggleLink",
             "-markdown.editor.toggleLocked",
             "-markdown.editor.toggleTabFocus",
             "-markdown.editor.triggerSuggest",
@@ -11745,7 +11826,6 @@
             "-pdfPreview.findPrevious",
             "-pdfPreview.goToPage",
             "-pdfPreview.goToSection",
-            "-pdfPreview.saveAs",
             "-pdfPreview.selectZoom",
             "-pdfPreview.zoomIn",
             "-pdfPreview.zoomOut",
@@ -11929,7 +12009,6 @@
             "-selectPrevSuggestion",
             "-sessions.chat.disableSessionStorageCleanupSuggestions",
             "-sessions.chat.manageAgentSessionWorktrees",
-            "-sessions.drafts.open",
             "-sessions.groups.edit",
             "-sessions.groups.new",
             "-sessions.inbox.editPriorities",
@@ -11939,6 +12018,7 @@
             "-sessions.ports.copyAddress",
             "-sessions.ports.forward",
             "-sessions.ports.openInBrowser",
+            "-sessions.ports.openSandboxDesktop",
             "-sessions.ports.refresh",
             "-sessions.ports.stopForwarding",
             "-sessions.shareThisComputerAsGitHubEnvironment",
@@ -12233,7 +12313,6 @@
             "-workbench.action.browser.zoomOut",
             "-workbench.action.chat.acceptElicitation",
             "-workbench.action.chat.acceptTool",
-            "-workbench.action.chat.addDecisionToModelRoute",
             "-workbench.action.chat.addDynamicVariable",
             "-workbench.action.chat.addPluginMarketplace",
             "-workbench.action.chat.addToChatAction",
@@ -12297,11 +12376,15 @@
             "-workbench.action.chat.disableRemoteByokNotification",
             "-workbench.action.chat.disableTips",
             "-workbench.action.chat.discardCompareEdits",
+            "-workbench.action.chat.discardSuggestedRequest",
+            "-workbench.action.chat.discardSuggestedRequestWithReason",
+            "-workbench.action.chat.dismissSuggestedRequest",
             "-workbench.action.chat.dismissTip",
             "-workbench.action.chat.dismissTipToolbar",
             "-workbench.action.chat.editDecisionModelRouter",
             "-workbench.action.chat.editPendingRequest",
             "-workbench.action.chat.editRequests",
+            "-workbench.action.chat.editSuggestedRequest",
             "-workbench.action.chat.editToolApproval",
             "-workbench.action.chat.executeHandoff",
             "-workbench.action.chat.export",
@@ -12404,6 +12487,7 @@
             "-workbench.action.chat.openInlineAttachment",
             "-workbench.action.chat.openInNewWindow",
             "-workbench.action.chat.openInSidebar",
+            "-workbench.action.chat.openLevelUp",
             "-workbench.action.chat.openLinkWith",
             "-workbench.action.chat.openModelFeedbackSurvey",
             "-workbench.action.chat.openModelPicker",
@@ -12440,6 +12524,7 @@
             "-workbench.action.chat.previousUserPrompt",
             "-workbench.action.chat.profileAgentHost",
             "-workbench.action.chat.queueMessage",
+            "-workbench.action.chat.queueSuggestedRequest",
             "-workbench.action.chat.quickVoiceChat",
             "-workbench.action.chat.readChatResponseAloud",
             "-workbench.action.chat.redoEdit",
@@ -12473,6 +12558,7 @@
             "-workbench.action.chat.sendToNewChat",
             "-workbench.action.chat.setAgentSessionsOrientationSideBySide",
             "-workbench.action.chat.setAgentSessionsOrientationStacked",
+            "-workbench.action.chat.showAgentsWindowEntryPoint",
             "-workbench.action.chat.showChatIn.chatArea",
             "-workbench.action.chat.showChatIn.chatPanel",
             "-workbench.action.chat.showChatIn.editorArea",
@@ -12490,6 +12576,7 @@
             "-workbench.action.chat.startParameterizedPrompt",
             "-workbench.action.chat.startVoiceChat",
             "-workbench.action.chat.steerWithMessage",
+            "-workbench.action.chat.steerWithSuggestedRequest",
             "-workbench.action.chat.stopAgentHostProfile",
             "-workbench.action.chat.stopListening",
             "-workbench.action.chat.stopListeningAndSubmit",
@@ -12499,6 +12586,7 @@
             "-workbench.action.chat.submitWithoutDispatching",
             "-workbench.action.chat.switchToNextModel",
             "-workbench.action.chat.switchToNextPinnedModel",
+            "-workbench.action.chat.takeSuggestedRequestIntoInput",
             "-workbench.action.chat.toggle",
             "-workbench.action.chat.toggleAgentHostNewWorktree",
             "-workbench.action.chat.toggleAgentMode",
@@ -12517,6 +12605,7 @@
             "-workbench.action.chat.triggerSetupForceSignIn",
             "-workbench.action.chat.triggerSetupFromAccounts",
             "-workbench.action.chat.triggerSetupSupportAnonymousAction",
+            "-workbench.action.chat.tuneDecisionModelRouter",
             "-workbench.action.chat.turnOnComputerUse",
             "-workbench.action.chat.undoEdit",
             "-workbench.action.chat.undoEdits",
@@ -13072,6 +13161,7 @@
             "-workbench.action.switchFolderLocation",
             "-workbench.action.switchLayout",
             "-workbench.action.switchToDefaultLayout",
+            "-workbench.action.switchToLayout.default",
             "-workbench.action.switchToMainWindow",
             "-workbench.action.switchWindow",
             "-workbench.action.syncAccountPolicy",
@@ -13639,6 +13729,8 @@
             "-workbench.statusBar.focusLast",
             "-workbench.statusBar.focusNext",
             "-workbench.statusBar.focusPrevious",
+            "-workbench.testing.action.addTestResultToChat",
+            "-workbench.testing.action.fixTestFailureInChat",
             "-workbench.trust.configure",
             "-workbench.trust.manage",
             "-workbench.userData.actions.cancelTurnOn",
@@ -13925,6 +14017,7 @@
             "",
             "",
             "Clear Models Search Results",
+            "Open Settings",
             "Open File Snapshot",
             "Open File",
             "Customize Blobby",
@@ -14932,6 +15025,11 @@
             "",
             "",
             "",
+            "",
+            "",
+            "",
+            "",
+            "",
             "Reset All Menus",
             "Accept All Both",
             "Accept All Current",
@@ -15184,7 +15282,6 @@
             "",
             "",
             "",
-            "",
             "Print Emitter Profiles",
             "Print Service Cycles",
             "Print Service Traces",
@@ -15365,7 +15462,6 @@
             "",
             "Disable Session Storage Cleanup Suggestions",
             "Open Worktree Cleanup",
-            "",
             "Edit Group...",
             "New Group...",
             "Edit Inbox Priorities...",
@@ -15375,6 +15471,7 @@
             "Copy Forwarded Address",
             "Forward a Port...",
             "Open in Browser",
+            "",
             "Refresh",
             "Stop Forwarding Port",
             "Share This Computer as a GitHub Environment",
@@ -15670,7 +15767,6 @@
             "Accept Request",
             "Accept",
             "",
-            "",
             "Add Plugin Marketplace",
             "Add File to Chat",
             "",
@@ -15733,11 +15829,15 @@
             "",
             "Disable tips",
             "Discard Edits",
+            "Discard",
+            "Discard With Reason...",
+            "Discard Suggested Draft",
             "Dismiss this tip",
             "Dismiss tip",
             "",
             "Edit",
             "Edit Request",
+            "Edit",
             "Edit/manage the tool approval and confirmation preferences for AI chat agents.",
             "Execute Handoff",
             "Export Chat...",
@@ -15840,6 +15940,7 @@
             "Open Inline Attachment",
             "Move Chat into New Window",
             "Move Chat into Side Bar",
+            "Opens a guide to techniques for working with agents, from beginner to advanced.",
             "Open With...",
             "Give Feedback",
             "Open Model Picker",
@@ -15876,6 +15977,7 @@
             "Previous User Prompt",
             "Profile Local Agent Host Process",
             "Add to Queue",
+            "Queue",
             "Quick Voice Chat",
             "Read Aloud",
             "Redo Last Edit",
@@ -15909,6 +16011,7 @@
             "Send to New Chat",
             "Side by Side",
             "Stacked",
+            "Show Where to Open the Agents Window",
             "Show Chat in Chat Area",
             "Show Chat in Chat Panel",
             "Show Chat in Editor Area",
@@ -15926,6 +16029,7 @@
             "",
             "Start Voice Chat",
             "Steer with Message",
+            "Steer Now",
             "Stop Local Agent Host Profile",
             "Stop Listening",
             "Stop Listening and Submit",
@@ -15935,6 +16039,7 @@
             "Send",
             "Switch to Next Model",
             "Switch to Next Pinned Model",
+            "Edit Suggested Draft",
             "Toggle Chat",
             "New Worktree",
             "Switch to Next Agent",
@@ -15953,6 +16058,7 @@
             "Sign in to use GitHub Copilot",
             "Sign in to use GitHub Copilot...",
             "Use AI Features with Copilot for free...",
+            "",
             "Turn On Computer Use",
             "Undo Last Edit",
             "Undo Requests",
@@ -16446,7 +16552,7 @@
             "Reveal User Data Folder",
             "Revert and Close Editor",
             "Save Output As...",
-            "Saves the changes of the active layout. They are also saved when the window switches to another layout or closes.",
+            "Saves the changes of the active layout right away. They are also saved periodically, and when the window switches to another layout or closes.",
             "Save Workspace As...",
             "Toggle Query Details",
             "File Icon Theme",
@@ -16508,6 +16614,7 @@
             "Switch Folder Location...",
             "Switch Layout...",
             "Switch to Default Layout",
+            "",
             "Switch to Main Window",
             "Switch Window...",
             "Sync Account Policy",
@@ -17075,6 +17182,8 @@
             "",
             "",
             "",
+            "Add to Chat",
+            "Fix Test Failure",
             "Configure Workspace Trust Settings",
             "Manage Workspace Trust",
             "Cancel",
@@ -17279,7 +17388,7 @@
       "command": {
         "anyOf": [
           {
-            "$ref": "#/$defs/_25"
+            "$ref": "#/$defs/_24"
           },
           {
             "if": {
@@ -17292,7 +17401,7 @@
               "errorMessage": "Incorrect type. Expected \"string\". The field 'command' does not support running multiple commands. Use command 'runCommands' to pass it multiple commands to run."
             },
             "else": {
-              "$ref": "#/$defs/_25"
+              "$ref": "#/$defs/_24"
             }
           }
         ]
@@ -17661,29 +17770,6 @@
       }
     },
     "_23": {
-      "properties": {
-        "args": {
-          "required": [
-            "kind"
-          ],
-          "properties": {
-            "kind": {
-              "anyOf": [
-                {
-                  "enum": [
-                    "refactor.surround"
-                  ]
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      }
-    },
-    "_24": {
       "anyOf": [
         {
           "enum": [
@@ -17703,7 +17789,7 @@
         }
       ]
     },
-    "_25": {
+    "_24": {
       "$ref": "#/definitions/commandType"
     }
   }
